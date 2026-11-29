@@ -231,9 +231,12 @@ function contactForm() {
   // anti-spam : case piège invisible (botcheck) + envoi refusé moins de 3 s après l'affichage
   // (un robot remplit et envoie instantanément) ; on affiche « merci » sans rien envoyer
   const shownAt = Date.now();
+  // { signal } : si init() tourne plusieurs fois sur le même formulaire, l'ancien écouteur est retiré
+  // (sinon chaque écouteur envoyait son propre e-mail : 3 mails pour un seul envoi)
+  let sending = false;
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (!form.reportValidity()) return;
+    if (sending || !form.reportValidity()) return;
     const fd = new FormData(form);
     if (fd.get('botcheck') || Date.now() - shownAt < 3000) { form.reset(); show(true); return; }
     const data: Record<string, string> = {};
@@ -255,6 +258,7 @@ function contactForm() {
       return;
     }
 
+    sending = true;
     button.disabled = true;
     try {
       const res = await fetch('https://api.web3forms.com/submit', {
@@ -276,9 +280,10 @@ function contactForm() {
     } catch {
       show(false);
     } finally {
+      sending = false;
       button.disabled = false;
     }
-  });
+  }, { signal: page.signal });
 }
 
 /* ---------------- Apparition des dégradés des heros ---------------- */
