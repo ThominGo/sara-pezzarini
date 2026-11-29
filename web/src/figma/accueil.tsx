@@ -1,3 +1,4 @@
+import { site } from '../utils/site';
 import { ds } from '../utils/preview';
 import { t, img, srcset } from '../utils/content';
 import Nav from './components/Nav';
@@ -263,10 +264,12 @@ export default function SaraPezzarini({ cards = defaultCards }: { cards?: Projec
                 <div className="content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start justify-center min-w-px relative" data-node-id="I414:6637;146:4281">
                   <p className="[word-break:break-word] font-['Lexend:Regular'] font-normal leading-[1.3] relative shrink-0 text-[18px] text-[rgba(255,255,255,0.7)] text-pretty w-[458px]" data-node-id="I414:6637;146:4282" data-sanity={ds("pageAccueil", "hero_3")}>{t("pageAccueil", "hero_3", "Ergothérapeute en libéral, j'accompagne les personnes et les organisations vers une inclusion concrète, au-delà du soin.")}</p>
                   <div className="content-stretch flex gap-[16px] items-start overflow-clip relative shrink-0" data-node-id="I414:6637;146:4283" data-name="Actions principales">
-                    <Cta href="/contact" className="bg-[var(--black,#090f0c)] border border-[#3a3f3d] border-solid content-stretch flex h-[40px] items-center justify-center overflow-clip px-[24px] relative rounded-[4px] shrink-0" label="Travailler ensemble" />
-                    <a href="/projets" className="bg-[var(--white,white)] border border-[#c2c2c2] border-solid content-stretch flex h-[40px] items-center justify-center overflow-clip px-[24px] relative rounded-[4px] shrink-0" data-node-id="I414:6637;148:4597" data-name="Cta">
-                      <p className="[word-break:break-word] font-['Lexend:Regular'] font-normal leading-[1.3] relative shrink-0 text-[18px] text-[color:var(--black,#090f0c)] text-pretty whitespace-nowrap" data-node-id="I414:6637;148:4597;133:3433" data-sanity={ds("pageAccueil", "hero_4")}>{t("pageAccueil", "hero_4", "Voir mes projets")}</p>
+                    <Cta href="/contact" className="bg-[var(--black,#090f0c)] border border-[#3a3f3d] border-solid content-stretch flex h-[40px] items-center justify-center overflow-clip px-[24px] relative rounded-[4px] shrink-0" label="Me contacter" />
+                    {site.settings.calendly && (
+                    <a href={site.settings.calendly} className="bg-[var(--white,white)] border border-[#c2c2c2] border-solid content-stretch flex h-[40px] items-center justify-center overflow-clip px-[24px] relative rounded-[4px] shrink-0" data-node-id="I414:6637;148:4597" data-name="Cta">
+                      <p className="[word-break:break-word] font-['Lexend:Regular'] font-normal leading-[1.3] relative shrink-0 text-[18px] text-[color:var(--black,#090f0c)] text-pretty whitespace-nowrap" data-node-id="I414:6637;148:4597;133:3433" >Réserver un appel</p>
                     </a>
+                    )}
                   </div>
                 </div>
               </div>

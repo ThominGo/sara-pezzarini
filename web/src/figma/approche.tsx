@@ -49,11 +49,13 @@ export default function MonApproche() {
                 <div className="content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start justify-center min-w-px relative" data-node-id="I414:6686;146:4281">
                   <p className="[word-break:break-word] font-['Lexend:Regular'] font-normal leading-[1.3] relative shrink-0 text-[18px] text-[rgba(255,255,255,0.7)] text-pretty w-[458px]" data-node-id="I414:6686;146:4282" data-sanity={ds("pageApproche", "hero_3")}>{t("pageApproche", "hero_3", "Avec la personne, son entourage et les équipes, je co-construis des pistes adaptées aux besoins du quotidien, pour une inclusion concrète, au-delà du soin.")}</p>
                   <div className="content-stretch flex gap-[16px] items-start overflow-clip relative shrink-0" data-node-id="I414:6686;146:4283" data-name="Actions principales">
-                    <a href="#collaboration" className="bg-[var(--black,#090f0c)] border border-[#3a3f3d] border-solid content-stretch flex h-[40px] items-center justify-center overflow-clip px-[24px] relative rounded-[4px] shrink-0" data-node-id="I414:6686;148:4594" data-name="Cta">
-                      <p className="[word-break:break-word] font-['Lexend:Regular'] font-normal leading-[1.3] relative shrink-0 text-[18px] text-[color:var(--grey,#f2f2f2)] text-pretty whitespace-nowrap" data-node-id="I414:6686;148:4594;133:3431" data-sanity={ds("pageApproche", "hero_4")}>{t("pageApproche", "hero_4", "Comment ça se passe ?")}</p>
+                    {site.settings.calendly && (
+                    <a href={site.settings.calendly} className="bg-[var(--black,#090f0c)] border border-[#3a3f3d] border-solid content-stretch flex h-[40px] items-center justify-center overflow-clip px-[24px] relative rounded-[4px] shrink-0" data-node-id="I414:6686;148:4594" data-name="Cta">
+                      <p className="[word-break:break-word] font-['Lexend:Regular'] font-normal leading-[1.3] relative shrink-0 text-[18px] text-[color:var(--grey,#f2f2f2)] text-pretty whitespace-nowrap" data-node-id="I414:6686;148:4594;133:3431">Réserver un appel</p>
                     </a>
+                    )}
                     <a href="/contact" className="bg-[var(--white,white)] border border-[#c2c2c2] border-solid content-stretch flex h-[40px] items-center justify-center overflow-clip px-[24px] relative rounded-[4px] shrink-0" data-node-id="I414:6686;148:4597" data-name="Cta">
-                      <p className="[word-break:break-word] font-['Lexend:Regular'] font-normal leading-[1.3] relative shrink-0 text-[18px] text-[color:var(--black,#090f0c)] text-pretty whitespace-nowrap" data-node-id="I414:6686;148:4597;133:3433" data-sanity={ds("pageApproche", "hero_5")}>{t("pageApproche", "hero_5", "Une question ?")}</p>
+                      <p className="[word-break:break-word] font-['Lexend:Regular'] font-normal leading-[1.3] relative shrink-0 text-[18px] text-[color:var(--black,#090f0c)] text-pretty whitespace-nowrap" data-node-id="I414:6686;148:4597;133:3433" >Me contacter</p>
                     </a>
                   </div>
                 </div>

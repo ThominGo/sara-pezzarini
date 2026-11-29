@@ -1,3 +1,4 @@
+import { site } from '../utils/site';
 import { ds } from '../utils/preview';
 import { t, img, srcset } from '../utils/content';
 import Nav from './components/Nav';
@@ -76,11 +77,13 @@ export default function Parcours() {
                 <div className="content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start justify-center min-w-px relative">
                   <p className="[word-break:break-word] font-['Lexend:Regular'] font-normal leading-[1.3] relative shrink-0 text-[18px] text-[rgba(255,255,255,0.7)] text-pretty w-[458px]" data-sanity={ds("pageParcours", "hero_3")}>{t("pageParcours", "hero_3", "Ergothérapeute, je place l’inclusion au cœur de ma pratique, au-delà du soin. J’accompagne les personnes et les organisations, notamment autour du TSA et du handicap psychique.")}</p>
                   <div className="content-stretch flex gap-[16px] items-start overflow-clip relative shrink-0" data-name="Actions principales">
-                    <a href="/mon-approche#collaboration" className="bg-[var(--black,#090f0c)] border border-[#3a3f3d] border-solid content-stretch flex h-[40px] items-center justify-center overflow-clip px-[24px] relative rounded-[4px] shrink-0" data-name="Cta">
-                      <p className="[word-break:break-word] font-['Lexend:Regular'] font-normal leading-[1.3] relative shrink-0 text-[18px] text-[color:var(--grey,#f2f2f2)] text-pretty whitespace-nowrap" data-sanity={ds("pageParcours", "hero_4")}>{t("pageParcours", "hero_4", "Comment ça se passe ?")}</p>
+                    {site.settings.calendly && (
+                    <a href={site.settings.calendly} className="bg-[var(--black,#090f0c)] border border-[#3a3f3d] border-solid content-stretch flex h-[40px] items-center justify-center overflow-clip px-[24px] relative rounded-[4px] shrink-0" data-name="Cta">
+                      <p className="[word-break:break-word] font-['Lexend:Regular'] font-normal leading-[1.3] relative shrink-0 text-[18px] text-[color:var(--grey,#f2f2f2)] text-pretty whitespace-nowrap">Réserver un appel</p>
                     </a>
+                    )}
                     <a href="/contact" className="bg-[var(--white,white)] border border-[#c2c2c2] border-solid content-stretch flex h-[40px] items-center justify-center overflow-clip px-[24px] relative rounded-[4px] shrink-0" data-name="Cta">
-                      <p className="[word-break:break-word] font-['Lexend:Regular'] font-normal leading-[1.3] relative shrink-0 text-[18px] text-[color:var(--black,#090f0c)] text-pretty whitespace-nowrap" data-sanity={ds("pageParcours", "hero_5")}>{t("pageParcours", "hero_5", "Une question ?")}</p>
+                      <p className="[word-break:break-word] font-['Lexend:Regular'] font-normal leading-[1.3] relative shrink-0 text-[18px] text-[color:var(--black,#090f0c)] text-pretty whitespace-nowrap" >Me contacter</p>
                     </a>
                   </div>
                 </div>

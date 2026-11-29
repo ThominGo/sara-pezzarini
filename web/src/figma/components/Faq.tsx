@@ -50,7 +50,7 @@ export default function Faq({ cta = true }: { cta?: boolean }) {
         </div>
         {cta && (
           <a href="/contact" className="bg-[var(--black,#090f0c)] border border-[#3a3f3d] border-solid content-stretch flex h-[40px] items-center justify-center overflow-clip px-[24px] relative rounded-[4px] shrink-0" data-name="Cta">
-            <p className="[word-break:break-word] font-['Lexend:Regular'] font-normal leading-[1.3] relative shrink-0 text-[18px] text-[color:var(--grey,#f2f2f2)] text-pretty whitespace-nowrap" data-sanity={ds("pageTarifs", "faq_cta")}>{t("pageTarifs", "faq_cta", "D’autres questions ?")}</p>
+            <p className="[word-break:break-word] font-['Lexend:Regular'] font-normal leading-[1.3] relative shrink-0 text-[18px] text-[color:var(--grey,#f2f2f2)] text-pretty whitespace-nowrap" >Me contacter</p>
           </a>
         )}
       </div>

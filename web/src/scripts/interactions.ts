@@ -260,11 +260,13 @@ function contactForm() {
       const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
+        // e-mail reçu par Sara : un champ par ligne, dans l'ordre du formulaire, sans ligne vide ;
+        // « Répondre » écrit directement à la personne (replyto)
+        body: JSON.stringify(Object.fromEntries(Object.entries({
           access_key: key, subject, from_name: 'Site Sara Pezzarini', replyto: data.email,
           Profil: profil, Nom: data.nom, Organisation: data.organisation, Fonction: data.fonction,
           'E-mail': data.email, Téléphone: data.telephone, Besoin: data.besoin, Message: data.message,
-        }),
+        }).filter(([, v]) => typeof v === 'string' && v.trim() !== ''))),
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok || json.success === false) throw new Error(json.message || res.statusText);

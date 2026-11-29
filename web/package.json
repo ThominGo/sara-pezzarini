@@ -8,7 +8,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "build:preview": "PUBLIC_SANITY_PREVIEW=true astro build",
-    "deploy:preview": "wrangler deploy --config dist/server/wrangler.json"
+    "deploy:preview": "wrangler deploy --config dist/server/wrangler.json",
+    "prebuild": "node ../scripts/check-dark.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.6",
