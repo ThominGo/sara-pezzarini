@@ -70,6 +70,9 @@ html { scroll-behavior: smooth; }
 }
 @media (hover: hover) { :is(.lien, a[data-name="Cta"], a[data-name="Bouton"], .faq-q, .credit):hover .u { background-size: 100% 1px; } }
 
+/* Page en cours dans la nav : soulignée en permanence */
+.lien[aria-current="page"] .u { background-size: 100% 1px; }
+
 /* Cards cliquables : fond gris + titre souligné */
 a[data-name="Bouton"] { transition: background-color .3s ease; }
 @media (hover: hover) { a[data-name="Bouton"]:not(:has([data-name="Cta"])):hover { background-color: var(--grey); } }

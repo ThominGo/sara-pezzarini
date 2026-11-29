@@ -339,6 +339,17 @@ function samePageLinks() {
 
 samePageLinks();
 
+/* ---------------- Barre de navigation : page en cours soulignée en permanence ---------------- */
+function navCurrent() {
+  const here = location.pathname.replace(/\/+$/, '') || '/';
+  document.querySelectorAll<HTMLAnchorElement>('[data-name="Liens de navigation"] a.lien').forEach((a) => {
+    const p = new URL(a.href).pathname.replace(/\/+$/, '') || '/';
+    // une page projet (/projets/…) garde « Projets » souligné
+    if (p !== '/' && (p === here || here.startsWith(p + '/'))) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  });
+}
+
 /* ---------------- Menu mobile ---------------- */
 function mobileMenu() {
   const btn = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
@@ -473,6 +484,7 @@ function init() {
   reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-calm');
   page.abort();
   page = new AbortController();
+  navCurrent();
   mobileMenu();
   a11yPanel();
   darkIllustrations();
