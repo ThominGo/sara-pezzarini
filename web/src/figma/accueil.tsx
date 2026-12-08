@@ -87,6 +87,22 @@ function Slider({ className }: { className?: string }) {
               </div>
             </div>
           </div>
+          <div className="flex flex-row items-center self-stretch" data-node-id="146:4577">
+            <div className="content-stretch flex flex-col gap-[16px] h-full items-start justify-center relative shrink-0 w-[340px]">
+              <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid leading-[0] place-items-start relative shrink-0" data-node-id="146:4578">
+                <div className="col-1 h-[425px] ml-0 mt-0 relative rounded-[8px] row-1 w-[340px]" data-node-id="146:4579" data-name="image 13">
+                  <img loading="lazy" decoding="async" alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full" data-sanity={ds("pageAccueil", "slider_image_5")} src={img("pageAccueil", "slider_image_5", "/images/fondation-mallet.webp")} />
+                </div>
+                <div className="bg-[var(--white,white)] col-1 content-stretch flex items-center justify-center ml-[8px] mt-[8px] p-[8px] relative rounded-[4px] row-1" data-node-id="146:4580">
+                  <p className="[word-break:break-word] font-['Lexend:Regular'] font-normal leading-[1.1] relative shrink-0 text-[16px] text-[color:var(--black,#090f0c)] text-balance whitespace-nowrap" data-node-id="146:4581" data-sanity={ds("pageAccueil", "slider_16")}>{t("pageAccueil", "slider_16", "2026 ▸ 2027")}</p>
+                </div>
+              </div>
+              <div className="[word-break:break-word] content-stretch flex flex-col font-normal gap-[4px] items-start relative shrink-0 w-full" data-node-id="146:4582">
+                <p className="font-['Bricolage_Grotesque:Regular'] leading-[1.2] relative shrink-0 text-[24px] text-[color:var(--black,#090f0c)] text-balance whitespace-nowrap" data-node-id="146:4583" style={{ fontVariationSettings: '"opsz" 14, "wdth" 100' }} data-sanity={ds("pageAccueil", "slider_17")}>{t("pageAccueil", "slider_17", "Fondation Mallet")}</p>
+                <p className="font-['Lexend:Regular'] leading-[1.3] min-w-full relative shrink-0 text-[18px] text-[color:var(--black-70\%,rgba(9,15,12,0.7))] text-pretty w-[min-content]" data-node-id="146:4584" data-sanity={ds("pageAccueil", "slider_18")}>{t("pageAccueil", "slider_18", "Ergothérapeute en CDD de 6 mois")}</p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
