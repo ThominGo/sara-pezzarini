@@ -21,6 +21,7 @@ const slides = () => [
   { image: '/images/2dcedd3025.webp', year: t("pageParcours", "carrousel_2_annee", "2020"), title: t("pageParcours", "carrousel_2_titre", "EHPAD"), sub: t("pageParcours", "carrousel_2_texte", "Jeanne Mauléon") },
   { image: '/images/f858df2fd5.webp', year: t("pageParcours", "carrousel_3_annee", "2020 ▸ 2023"), title: t("pageParcours", "carrousel_3_titre", "Psychiatrie GHNE"), sub: t("pageParcours", "carrousel_3_texte", "Service de psychiatrie du GHNE") },
   { image: '/images/0bed7bf1e7.webp', year: t("pageParcours", "carrousel_4_annee", "2023 ▸ 2026"), title: t("pageParcours", "carrousel_4_titre", "SAMSAH spécialisé TSA"), sub: t("pageParcours", "carrousel_4_texte", "SAMSAH spécialisé TSA") },
+  { image: '/images/fondation-mallet.webp', year: t("pageParcours", "carrousel_5_annee", "2026 ▸ 2027"), title: t("pageParcours", "carrousel_5_titre", "Fondation Mallet"), sub: t("pageParcours", "carrousel_5_texte", "Ergothérapeute en CDD de 6 mois") },
 ];
 
 function Item({ t, row = false, year }: { t: { image: string; title: string; text: string }; row?: boolean; year?: string }) {

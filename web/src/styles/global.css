@@ -198,6 +198,8 @@ html.a11y-calm::view-transition-group(*), html.a11y-calm::view-transition-old(*)
    (fin bord blanc) ; 5. plein écran. La nav reste fixe au-dessus. Sans JavaScript.
    Navigateurs non compatibles (Firefox) : changement de page classique. */
 [data-name="nav"] { view-transition-name: nav; }
+/* bouton Accessibilité : fixe pendant la transition (comme la nav), il ne suit plus le mouvement de la page */
+.a11y { view-transition-name: a11y; }
 ::view-transition { background: #fff; }
 /* marge grise autour des heros (8 px dans la maquette) : cachée pendant la transition, coins arrondis.
    Images-clés calculées : chaque propriété suit sa propre courbe douce (montée, élargissement, plein écran) qui se chevauchent, pour un mouvement sans à-coup. */
@@ -294,6 +296,9 @@ html.a11y-calm::view-transition-group(*), html.a11y-calm::view-transition-old(*)
 ::view-transition-group(nav) { animation: none; }
 ::view-transition-old(nav) { display: none; }
 ::view-transition-new(nav) { animation: none; }
+::view-transition-group(a11y) { animation: none; }
+::view-transition-old(a11y) { display: none; }
+::view-transition-new(a11y) { animation: none; }
 /* Arrivée par une transition (classe .vt posée dans <head>) : les animations du hero démarrent pendant la transition */
 .vt { --vt-delay: .3s; }
 /* arrivée par la fenêtre : le dégradé est déjà en couleur (pas de voile clair dans la fenêtre) */
