@@ -14,7 +14,7 @@ const DATASET = env.PUBLIC_SANITY_DATASET || 'production';
 const PREVIEW = (process.env.PUBLIC_SANITY_PREVIEW ?? env.PUBLIC_SANITY_PREVIEW) === 'true';
 
 // Adresse du site : PUBLIC_SITE_URL une fois le domaine branché (active aussi l'indexation)
-const SITE = process.env.PUBLIC_SITE_URL || env.PUBLIC_SITE_URL || 'https://sara-pezzarini.thomas-marilleau.workers.dev';
+const SITE = process.env.PUBLIC_SITE_URL || env.PUBLIC_SITE_URL || 'https://sarapezzarini.fr';
 
 export default defineConfig({
   site: SITE,

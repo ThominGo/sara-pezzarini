@@ -14,7 +14,7 @@ const LIVE = !!import.meta.env.PUBLIC_SITE_URL;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 const token = cfg.settings.analyticsToken;
 // Image de partage (réseaux, messageries) : adresse complète obligatoire
-const ogImage = new URL('/og.jpg', Astro.site ?? 'https://sara-pezzarini.thomas-marilleau.workers.dev').href;
+const ogImage = new URL('/og.jpg', Astro.site ?? 'https://sarapezzarini.fr').href;
 ---
 <!doctype html>
 <html lang="fr">
