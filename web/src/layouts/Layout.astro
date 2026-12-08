@@ -47,8 +47,7 @@ const ogImage = new URL('/og.jpg', Astro.site ?? 'https://sara-pezzarini.thomas-
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#f2f2f2" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0f1412" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f2f2f2" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <!-- Statistiques de visite sans cookie (Cloudflare Web Analytics), si un jeton est renseigné dans le Studio -->
     {token && !PREVIEW && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token })}></script>}
@@ -57,14 +56,13 @@ const ogImage = new URL('/og.jpg', Astro.site ?? 'https://sara-pezzarini.thomas-
       window.__a11y = function () {
         var p = {}; try { p = JSON.parse(localStorage.getItem('a11y') || '{}'); } catch (e) {}
         var h = document.documentElement;
-        // Mode sombre : celui du navigateur tant que le visiteur ne l'a pas choisi dans le panneau
-        if (typeof p.dark !== 'boolean') p.dark = matchMedia('(prefers-color-scheme: dark)').matches;
+        // Mode clair par défaut pour tout le monde : le mode sombre ne s'active que si le visiteur l'a choisi (mémorisé)
+        if (typeof p.dark !== 'boolean') p.dark = false;
         ['dark', 'spacing', 'font', 'dys', 'contrast', 'calm', 'links'].forEach(function (k) { h.classList.toggle('a11y-' + k, !!p[k]); });
         h.dataset.a11ySize = String(p.size || 0);
         return p;
       };
       window.__a11y();
-      matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { window.__a11y(); document.dispatchEvent(new Event('a11y-sync')); });
       window.__calm = function () { return matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-calm'); };
       if (!window.__calm()) document.documentElement.classList.add('anim');
       // Mise à l'échelle de la maquette (1512 px ou 390 px) à la largeur de la fenêtre
