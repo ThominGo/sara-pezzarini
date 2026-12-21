@@ -1,9 +1,41 @@
 import { ds } from '../utils/preview';
-import { t, img, srcset } from '../utils/content';
+import { content, t, img, srcset } from '../utils/content';
+import { nbsp } from '../utils/typo';
 import { site } from '../utils/site';
 import Nav from './components/Nav';
 import Footer from './components/Footer';
 import PushContact from './components/PushContact';
+
+// Listes modifiables dans Sanity (Sara ajoute, retire, réordonne). Repli : textes de la maquette.
+const str = (v: unknown) => (typeof v === 'string' ? nbsp(v.trim()) : '');
+function outils() {
+  const list = content.pageApproche?.outils;
+  const items: { titre: string; texte: string; key?: string }[] = Array.isArray(list) && list.length
+    ? list.map((o: any) => ({ titre: str(o.titre), texte: str(o.texte), key: o._key }))
+    : [
+        { titre: "Entretiens", texte: "Avec différents outils : entretien motivationnel, MCRO, ELADEB, CAA…" },
+        { titre: "Bilans", texte: "Évaluer les capacités motrices, cognitives, sensorielles et l’autonomie, avec des tests adaptés à l’âge et à la situation." },
+        { titre: "Analyse de l’activité et de l’environnement", texte: "Repérer ce qui facilite ou freine la participation." },
+        { titre: "Moyens d’action", texte: "Activités signifiantes, rééducation, stratégies, supports visuels, aides techniques et aménagements." },
+      ].map((o) => ({ ...o, titre: nbsp(o.titre), texte: nbsp(o.texte) }));
+  return items.map((o, i) => {
+    const base = o.key ? `outils[_key=="${o.key}"]` : undefined;
+    return { ...o, key: o.key ?? String(i), path: (f: string) => (base ? ds("pageApproche", `${base}.${f}`) : undefined) };
+  });
+}
+function encadres(champ: string, defaut: string[]) {
+  const list = content.pageApproche?.[champ];
+  const items: string[] = Array.isArray(list) && list.length ? list.map(str) : defaut.map(nbsp);
+  const fromSanity = Array.isArray(list) && list.length > 0;
+  return items.map((texte, i) => ({ texte, key: String(i), path: fromSanity ? ds("pageApproche", `${champ}[${i}]`) : undefined }));
+}
+const encadresPersonnes = () => encadres('encadres_personnes', [
+  "Bilans et compréhension des besoins", "Suivis et stratégies sur mesure", "Outils pour l’autonomie au quotidien", "Accompagnement avec l’entourage",
+  "Rééducation et réadaptation", "Aménagement du domicile", "Préconisation d’aides techniques et de fauteuil roulant",
+]);
+const encadresOrganisations = () => encadres('encadres_organisations', [
+  "Ateliers et programmes de prévention", "Sensibilisation et formation des équipes", "Conseils pour adapter les environnements", "Co-construction de projets et d’outils inclusifs",
+]);
 
 
 type CtaProps = {
@@ -163,30 +195,14 @@ export default function MonApproche() {
             </div>
           </div>
           <div className="content-stretch flex flex-col gap-[8px] items-start justify-center relative shrink-0" data-node-id="I414:6688;146:4424">
-            <div className="bg-[var(--white,white)] border border-[#ccc] border-solid content-stretch flex gap-[4px] items-start overflow-clip p-[4px] relative rounded-[8px] shrink-0 w-[321px]" data-node-id="I414:6688;146:4425" data-name="Bouton">
-              <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col font-normal items-start leading-[1.2] min-w-px p-[8px] relative text-balance" data-node-id="I414:6688;146:4427">
-                <p className="font-['Bricolage_Grotesque:Regular'] relative shrink-0 text-[18px] text-[color:var(--black,#090f0c)] w-full" data-node-id="I414:6688;146:4428" style={{ fontVariationSettings: '"opsz" 14, "wdth" 100' }} data-sanity={ds("pageApproche", "points_3")}>{t("pageApproche", "points_3", "CAA")}</p>
-                <p className="font-['Lexend:Regular'] relative shrink-0 text-[14px] text-[color:var(--black-70\%,rgba(9,15,12,0.7))] w-full" data-node-id="I414:6688;146:4429" data-sanity={ds("pageApproche", "points_4")}>{t("pageApproche", "points_4", "Des supports visuels pour se comprendre et s’exprimer.")}</p>
+            {outils().map((o) => (
+            <div key={o.key} className="bg-[var(--white,white)] border border-[#ccc] border-solid content-stretch flex gap-[4px] items-start overflow-clip p-[4px] relative rounded-[8px] shrink-0 w-[321px]" data-name="Bouton">
+              <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col font-normal items-start leading-[1.2] min-w-px p-[8px] relative text-balance">
+                <p className="font-['Bricolage_Grotesque:Regular'] relative shrink-0 text-[18px] text-[color:var(--black,#090f0c)] w-full" style={{ fontVariationSettings: '"opsz" 14, "wdth" 100' }} data-sanity={o.path('titre')}>{o.titre}</p>
+                <p className="font-['Lexend:Regular'] relative shrink-0 text-[14px] text-[color:var(--black-70\%,rgba(9,15,12,0.7))] w-full" data-sanity={o.path('texte')}>{o.texte}</p>
               </div>
             </div>
-            <div className="bg-[var(--white,white)] border border-[#ccc] border-solid content-stretch flex gap-[4px] items-start overflow-clip p-[4px] relative rounded-[8px] shrink-0 w-[321px]" data-node-id="I414:6688;146:4430" data-name="Bouton">
-              <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col font-normal items-start leading-[1.2] min-w-px p-[8px] relative text-balance" data-node-id="I414:6688;146:4432">
-                <p className="font-['Bricolage_Grotesque:Regular'] relative shrink-0 text-[18px] text-[color:var(--black,#090f0c)] w-full" data-node-id="I414:6688;146:4433" style={{ fontVariationSettings: '"opsz" 14, "wdth" 100' }} data-sanity={ds("pageApproche", "points_5")}>{t("pageApproche", "points_5", "Entretien motivationnel")}</p>
-                <p className="font-['Lexend:Regular'] relative shrink-0 text-[14px] text-[color:var(--black-70\%,rgba(9,15,12,0.7))] w-full" data-node-id="I414:6688;146:4434" data-sanity={ds("pageApproche", "points_6")}>{t("pageApproche", "points_6", "Faire émerger les envies de changement, sans les imposer.")}</p>
-              </div>
-            </div>
-            <div className="bg-[var(--white,white)] border border-[#ccc] border-solid content-stretch flex gap-[4px] items-start overflow-clip p-[4px] relative rounded-[8px] shrink-0 w-[321px]" data-node-id="I414:6688;146:4435" data-name="Bouton">
-              <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col font-normal items-start leading-[1.2] min-w-px p-[8px] relative text-balance" data-node-id="I414:6688;146:4437">
-                <p className="font-['Bricolage_Grotesque:Regular'] relative shrink-0 text-[18px] text-[color:var(--black,#090f0c)] w-full" data-node-id="I414:6688;146:4438" style={{ fontVariationSettings: '"opsz" 14, "wdth" 100' }} data-sanity={ds("pageApproche", "points_7")}>{t("pageApproche", "points_7", "MCRO")}</p>
-                <p className="font-['Lexend:Regular'] relative shrink-0 text-[14px] text-[color:var(--black-70\%,rgba(9,15,12,0.7))] w-full" data-node-id="I414:6688;146:4439" data-sanity={ds("pageApproche", "points_8")}>{t("pageApproche", "points_8", "Repérer avec la personne les activités qui comptent pour elle.")}</p>
-              </div>
-            </div>
-            <div className="bg-[var(--white,white)] border border-[#ccc] border-solid content-stretch flex gap-[4px] items-start overflow-clip p-[4px] relative rounded-[8px] shrink-0 w-[321px]" data-node-id="I414:6688;146:4440" data-name="Bouton">
-              <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col font-normal items-start leading-[1.2] min-w-px p-[8px] relative text-balance" data-node-id="I414:6688;146:4442">
-                <p className="font-['Bricolage_Grotesque:Regular'] relative shrink-0 text-[18px] text-[color:var(--black,#090f0c)] w-full" data-node-id="I414:6688;146:4443" style={{ fontVariationSettings: '"opsz" 14, "wdth" 100' }} data-sanity={ds("pageApproche", "points_9")}>{t("pageApproche", "points_9", "ELADEB")}</p>
-                <p className="font-['Lexend:Regular'] relative shrink-0 text-[14px] text-[color:var(--black-70\%,rgba(9,15,12,0.7))] w-full" data-node-id="I414:6688;146:4444" data-sanity={ds("pageApproche", "points_10")}>{t("pageApproche", "points_10", "Évaluer les difficultés et les besoins d’aide, de son point de vue.")}</p>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </div>
@@ -262,18 +278,11 @@ export default function MonApproche() {
           <div className="content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-h-px overflow-clip p-[40px] relative w-full" data-node-id="414:6740" data-name="bg">
             <img loading="lazy" decoding="async" alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" data-sanity={ds("pageApproche", "image_text_image_1")} src={img("pageApproche", "image_text_image_1", "/images/8076d6f385.webp")} />
             <div className="content-stretch flex flex-col gap-[8px] items-start justify-center relative shrink-0" data-node-id="414:6741">
-              <div className="bg-[var(--white,white)] border border-[#ccc] border-solid content-stretch flex items-center justify-center overflow-clip px-[8px] py-[16px] relative rounded-[8px] shrink-0 w-[321px]" data-node-id="414:6742" data-name="Bouton">
-                <p className="[word-break:break-word] font-['Lexend:Regular'] font-normal leading-[1.1] relative shrink-0 text-[16px] text-[color:var(--black-70\%,rgba(9,15,12,0.7))] text-balance text-center w-[289px]" data-node-id="414:6743" data-sanity={ds("pageApproche", "image_text_3")}>{t("pageApproche", "image_text_3", "Bilans et compréhension des besoins")}</p>
+              {encadresPersonnes().map((e) => (
+              <div key={e.key} className="bg-[var(--white,white)] border border-[#ccc] border-solid content-stretch flex items-center justify-center overflow-clip px-[8px] py-[16px] relative rounded-[8px] shrink-0 w-[321px]" data-name="Bouton">
+                <p className="[word-break:break-word] font-['Lexend:Regular'] font-normal h-full leading-[1.1] relative shrink-0 text-[16px] text-[color:var(--black-70\%,rgba(9,15,12,0.7))] text-balance text-center w-[289px]" data-sanity={e.path}>{e.texte}</p>
               </div>
-              <div className="bg-[var(--white,white)] border border-[#ccc] border-solid content-stretch flex items-center justify-center overflow-clip px-[8px] py-[16px] relative rounded-[8px] shrink-0 w-[321px]" data-node-id="414:6744" data-name="Bouton">
-                <p className="[word-break:break-word] font-['Lexend:Regular'] font-normal h-full leading-[1.1] relative shrink-0 text-[16px] text-[color:var(--black-70\%,rgba(9,15,12,0.7))] text-balance text-center w-[289px]" data-sanity={ds("pageApproche", "image_text_4")}>{t("pageApproche", "image_text_4", "Suivis et stratégies sur mesure")}</p>
-              </div>
-              <div className="bg-[var(--white,white)] border border-[#ccc] border-solid content-stretch flex items-center justify-center overflow-clip px-[8px] py-[16px] relative rounded-[8px] shrink-0 w-[321px]" data-node-id="414:6746" data-name="Bouton">
-                <p className="[word-break:break-word] font-['Lexend:Regular'] font-normal h-full leading-[1.1] relative shrink-0 text-[16px] text-[color:var(--black-70\%,rgba(9,15,12,0.7))] text-balance text-center w-[289px]" data-sanity={ds("pageApproche", "image_text_5")}>{t("pageApproche", "image_text_5", "Outils pour l’autonomie au quotidien")}</p>
-              </div>
-              <div className="bg-[var(--white,white)] border border-[#ccc] border-solid content-stretch flex items-center justify-center overflow-clip px-[8px] py-[16px] relative rounded-[8px] shrink-0 w-[321px]" data-node-id="414:6748" data-name="Bouton">
-                <p className="[word-break:break-word] font-['Lexend:Regular'] font-normal h-full leading-[1.1] relative shrink-0 text-[16px] text-[color:var(--black-70\%,rgba(9,15,12,0.7))] text-balance text-center w-[289px]" data-sanity={ds("pageApproche", "image_text_6")}>{t("pageApproche", "image_text_6", "Accompagnement avec l’entourage")}</p>
-              </div>
+              ))}
             </div>
           </div>
         </div>
@@ -283,18 +292,11 @@ export default function MonApproche() {
           <div className="content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-h-px overflow-clip px-[120px] py-[40px] relative w-full" data-node-id="414:6752" data-name="bg">
             <img loading="lazy" decoding="async" alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" data-sanity={ds("pageApproche", "image_text_image_2")} src={img("pageApproche", "image_text_image_2", "/images/a739a88dca.webp")} />
             <div className="content-stretch flex flex-col gap-[8px] items-start justify-center relative shrink-0" data-node-id="414:6753">
-              <div className="bg-[var(--white,white)] border border-[#ccc] border-solid content-stretch flex items-center justify-center overflow-clip px-[8px] py-[16px] relative rounded-[8px] shrink-0 w-[321px]" data-node-id="414:6754" data-name="Bouton">
-                <p className="[word-break:break-word] font-['Lexend:Regular'] font-normal h-full leading-[1.1] relative shrink-0 text-[16px] text-[color:var(--black-70\%,rgba(9,15,12,0.7))] text-balance text-center w-[289px]" data-sanity={ds("pageApproche", "image_text_7")}>{t("pageApproche", "image_text_7", "Ateliers et programmes de prévention")}</p>
+              {encadresOrganisations().map((e) => (
+              <div key={e.key} className="bg-[var(--white,white)] border border-[#ccc] border-solid content-stretch flex items-center justify-center overflow-clip px-[8px] py-[16px] relative rounded-[8px] shrink-0 w-[321px]" data-name="Bouton">
+                <p className="[word-break:break-word] font-['Lexend:Regular'] font-normal h-full leading-[1.1] relative shrink-0 text-[16px] text-[color:var(--black-70\%,rgba(9,15,12,0.7))] text-balance text-center w-[289px]" data-sanity={e.path}>{e.texte}</p>
               </div>
-              <div className="bg-[var(--white,white)] border border-[#ccc] border-solid content-stretch flex items-center justify-center overflow-clip px-[8px] py-[16px] relative rounded-[8px] shrink-0 w-[321px]" data-node-id="414:6756" data-name="Bouton">
-                <p className="[word-break:break-word] font-['Lexend:Regular'] font-normal h-full leading-[1.1] relative shrink-0 text-[16px] text-[color:var(--black-70\%,rgba(9,15,12,0.7))] text-balance text-center w-[289px]" data-sanity={ds("pageApproche", "image_text_8")}>{t("pageApproche", "image_text_8", "Sensibilisation et formation des équipes")}</p>
-              </div>
-              <div className="bg-[var(--white,white)] border border-[#ccc] border-solid content-stretch flex items-center justify-center overflow-clip px-[8px] py-[16px] relative rounded-[8px] shrink-0 w-[321px]" data-node-id="414:6758" data-name="Bouton">
-                <p className="[word-break:break-word] font-['Lexend:Regular'] font-normal h-full leading-[1.1] relative shrink-0 text-[16px] text-[color:var(--black-70\%,rgba(9,15,12,0.7))] text-balance text-center w-[289px]" data-sanity={ds("pageApproche", "image_text_9")}>{t("pageApproche", "image_text_9", "Conseils pour adapter les environnements")}</p>
-              </div>
-              <div className="bg-[var(--white,white)] border border-[#ccc] border-solid content-stretch flex items-center justify-center overflow-clip px-[8px] py-[16px] relative rounded-[8px] shrink-0 w-[321px]" data-node-id="414:6760" data-name="Bouton">
-                <p className="[word-break:break-word] font-['Lexend:Regular'] font-normal h-full leading-[1.1] relative shrink-0 text-[16px] text-[color:var(--black-70\%,rgba(9,15,12,0.7))] text-balance text-center w-[289px]" data-sanity={ds("pageApproche", "image_text_10")}>{t("pageApproche", "image_text_10", "Co-construction de projets et d’outils inclusifs")}</p>
-              </div>
+              ))}
             </div>
           </div>
         </div>

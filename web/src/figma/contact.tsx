@@ -1,9 +1,18 @@
 import { ds } from '../utils/preview';
-import { t, img } from '../utils/content';
+import { content, t, img } from '../utils/content';
+import { nbsp } from '../utils/typo';
 import Nav from './components/Nav';
 import Footer from './components/Footer';
 import { site } from '../utils/site';
 import Faq from './components/Faq';
+
+// Choix « Votre besoin » quand « Je suis une personne ou un proche » est coché (liste libre dans Sanity)
+const BESOINS_PERSONNES = ["Bilan en ergothérapie", "Accompagnement au quotidien", "Aménagement du domicile", "Évaluation VPH (fauteuil roulant et aide à la mobilité)", "Je ne sais pas encore / autre"];
+function besoinsPersonnes(): string[] {
+  const l = content.pageContact?.besoins_personnes;
+  const v = Array.isArray(l) ? l.filter((x: unknown): x is string => typeof x === 'string' && x.trim() !== '').map((x) => nbsp(x.trim())) : [];
+  return v.length ? v : BESOINS_PERSONNES.map(nbsp);
+}
 
 // Page Contact (Figma 414:6512). Classes copiées de Figma.
 const FV = { fontVariationSettings: '"opsz" 14, "wdth" 100' };
@@ -91,12 +100,14 @@ export default function Contact() {
                 <div className="relative shrink-0 w-full">
                   <select name="besoin" aria-label={t("pageContact", "champ_besoin", "Votre besoin")} defaultValue="" className={`${box} font-['Lexend:Regular'] font-normal leading-[1.3] text-[#090f0c] text-[18px] champ appearance-none cursor-pointer outline-none pr-[40px] focus:border-[#090f0c]`} data-sanity={ds("pageContact", "vertical_card_4")}>
                     <option value="" disabled>{t("pageContact", "vertical_card_4", "Sélectionnez votre besoin")}</option>
+                    {/* deux listes : une pour les organisations, une pour les personnes ; le script n'affiche que celle du profil coché */}
                     {[
                       t("pageContact", "besoin_option_1", "Accompagnement individuel"),
                       t("pageContact", "besoin_option_2", "Projet ou programme"),
                       t("pageContact", "besoin_option_3", "Sensibilisation des équipes"),
                       t("pageContact", "besoin_option_4", "Autre demande"),
-                    ].map((o) => <option key={o} value={o}>{o}</option>)}
+                    ].map((o) => <option key={'o' + o} value={o} data-profil="organisation">{o}</option>)}
+                    {besoinsPersonnes().map((o) => <option key={'p' + o} value={o} data-profil="personne">{o}</option>)}
                   </select>
                   <div className="absolute h-[6px] pointer-events-none right-[16px] top-[17px] w-[12px]" data-name="Flèche de liste">
                     <div className="absolute inset-[-8.84%_-4.42%_-17.68%_-4.42%]"><img loading="lazy" decoding="async" alt="" className="block max-w-none size-full" src="/assets/select.svg" /></div>
