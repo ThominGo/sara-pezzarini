@@ -384,7 +384,6 @@ export const pageContact = defineType({
     defineField({ name: 'champ_telephone_exemple', title: "Exemple dans le champ : Votre Téléphone", type: 'string', initialValue: "Votre Téléphone", fieldset: 's0' }),
     defineField({ name: 'vertical_card_1', title: "Texte : Je suis une organisation", type: 'text', rows: 2, initialValue: "Je suis une organisation", fieldset: 's1' }),
     defineField({ name: 'vertical_card_2', title: "Texte : Je suis une personne ou un proche", type: 'text', rows: 2, initialValue: "Je suis une personne ou un proche", fieldset: 's1' }),
-    defineField({ name: 'profil_autre', title: "Choix 3 : autre situation", type: 'string', initialValue: "Autre situation", fieldset: 's1' }),
     defineField({ name: 'vertical_card_3', title: "Texte : Votre besoin", type: 'text', rows: 2, initialValue: "Votre besoin", fieldset: 's1' }),
     defineField({ name: 'vertical_card_4', title: "Bouton : Sélectionnez votre besoin", type: 'string', initialValue: "Sélectionnez votre besoin", fieldset: 's1' }),
     defineField({ name: 'vertical_card_5', title: "Texte : Message", type: 'text', rows: 2, initialValue: "Message", fieldset: 's1' }),

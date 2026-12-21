@@ -80,7 +80,6 @@ export default function Contact() {
               <div className="content-stretch flex flex-col gap-[8px] items-start relative shrink-0 w-full">
                 <Radio value="organisation"><p className="[word-break:break-word] font-['Lexend:Regular'] font-normal leading-[1.3] relative shrink-0 text-[#090f0c] text-[18px] text-pretty whitespace-nowrap" data-sanity={ds("pageContact", "vertical_card_1")}>{t("pageContact", "vertical_card_1", "Je suis une organisation")}</p></Radio>
                 <Radio value="personne" checked><p className="[word-break:break-word] font-['Lexend:Regular'] font-normal leading-[1.3] relative shrink-0 text-[#090f0c] text-[18px] text-pretty whitespace-nowrap" data-sanity={ds("pageContact", "vertical_card_2")}>{t("pageContact", "vertical_card_2", "Je suis une personne ou un proche")}</p></Radio>
-                <Radio value="autre"><p className="[word-break:break-word] font-['Lexend:Regular'] font-normal leading-[1.3] relative shrink-0 text-[#090f0c] text-[18px] text-pretty whitespace-nowrap" data-sanity={ds("pageContact", "profil_autre")}>{t("pageContact", "profil_autre", "Autre situation")}</p></Radio>
               </div>
               <Field first name="nom" required auto="name" l={t("pageContact", "champ_nom", "Nom")} p={t("pageContact", "champ_nom_exemple", "Votre nom")} />
               <Field first name="organisation" auto="organization" l={t("pageContact", "champ_organisation", "Organisation")} p={t("pageContact", "champ_organisation_exemple", "Votre organisation")} />
