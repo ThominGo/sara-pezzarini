@@ -94,7 +94,7 @@ a[data-name="Bouton"] img[src$="/assets/arrow.svg"] { transition: transform .3s 
 .skip-link:focus { transform: none; }
 
 /* Formulaire : Organisation et Fonction seulement pour une organisation */
-[data-contact-form]:has(input[name="profil"][value="personne"]:checked) :is([data-field="organisation"], [data-field="fonction"]) { display: none; }
+[data-contact-form]:has(input[name="profil"]:is([value="personne"], [value="autre"]):checked) :is([data-field="organisation"], [data-field="fonction"]) { display: none; }
 
 /* Crédit : « Thomas Marilleau » au survol */
 .credit { display: grid; }

@@ -243,7 +243,7 @@ function contactForm() {
     fd.forEach((v, k) => { if (k !== 'botcheck' && k !== 'consentement') data[k] = String(v); });
     // champs réservés aux organisations
     if (data.profil !== 'organisation') { delete data.organisation; delete data.fonction; }
-    const profil = data.profil === 'organisation' ? 'Organisation' : 'Personne ou proche';
+    const profil = data.profil === 'organisation' ? 'Organisation' : data.profil === 'autre' ? 'Autre situation' : 'Personne ou proche';
     const subject = `Nouveau message de ${data.nom || 'quelqu’un'} depuis le site`;
     const key = form.dataset.key;
 
