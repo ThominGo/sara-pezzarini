@@ -1,11 +1,20 @@
 import { site } from '../utils/site';
 import { ds } from '../utils/preview';
-import { t, img, srcset } from '../utils/content';
+import { t, img, srcset, content } from '../utils/content';
+import { nbsp } from '../utils/typo';
 import Nav from './components/Nav';
 import Footer from './components/Footer';
 import PushContact from './components/PushContact';
 import { Card, defaultCards, type ProjectCard } from './projets';
 
+// Texte des cartes « Avec qui je travaille » : un seul bloc libre, chaque retour à la ligne de Sanity
+// devient une ligne sur le site. L'ancienne 2e ligne (champ supprimé) est ajoutée si elle existe encore.
+function texteCarte(key: string, ancienneLigne: string, fallback: string): string {
+  const lignes = [content.pageAccueil?.[key], content.pageAccueil?.[ancienneLigne]]
+    .filter((v): v is string => typeof v === 'string' && v.trim() !== '')
+    .map((v) => v.trim());
+  return nbsp(lignes.length ? lignes.join('\n') : fallback);
+}
 
 function Slider({ className }: { className?: string }) {
   return (
@@ -160,7 +169,7 @@ function Component4Cards({ className }: { className?: string }) {
         </div>
         <div className="content-stretch flex items-end justify-end relative self-stretch shrink-0" data-node-id="146:4302">
           <div className="gap-x-[8px] gap-y-[8px] grid-cols-[repeat(2,fit-content(100%))] grid-rows-[repeat(2,fit-content(100%))] inline-grid relative shrink-0" data-node-id="146:4303">
-            <a href="/pour-qui#structures" className="bg-[var(--white,white)] border border-[#ccc] border-solid content-stretch flex flex-col items-center overflow-clip relative rounded-[8px] shrink-0 size-[348px]" data-node-id="146:4304" data-name="Bouton">
+            <a href="/pour-qui#structures" className="bg-[var(--white,white)] border border-[#ccc] border-solid content-stretch flex flex-col items-center overflow-clip relative rounded-[8px] shrink-0 min-h-[348px] w-[348px]" data-node-id="146:4304" data-name="Bouton">
               <div className="content-stretch flex flex-[1_0_0] flex-col items-end justify-between min-h-px p-[16px] relative w-full" data-node-id="146:4305">
                 <div className="content-stretch flex flex-col gap-[16px] items-start relative shrink-0 w-full" data-node-id="146:4306">
                   <div className="bg-[var(--grey,#f2f2f2)] content-stretch flex items-center justify-center overflow-clip p-[18px] relative rounded-[4px] shrink-0 size-[80px]" data-node-id="146:4307">
@@ -171,15 +180,14 @@ function Component4Cards({ className }: { className?: string }) {
                   <div className="[word-break:break-word] content-stretch flex flex-col font-normal gap-[4px] items-start relative shrink-0 w-full" data-node-id="146:4311">
                     <p className="font-['Bricolage_Grotesque:Regular'] leading-[1.2] relative shrink-0 text-[24px] text-[color:var(--black,#090f0c)] text-balance w-[240px]" data-node-id="146:4312" style={{ fontVariationSettings: '"opsz" 14, "wdth" 100' }} data-sanity={ds("pageAccueil", "cartes_3")}>{t("pageAccueil", "cartes_3", "Structures médico-sociales")}</p>
                     <div className="font-['Lexend:Regular'] leading-[0] min-w-full relative shrink-0 text-[18px] text-[color:var(--black-70\%,rgba(9,15,12,0.7))] w-[min-content]" data-node-id="146:4313">
-                      <p className="leading-[1.3] mb-0 text-pretty" data-sanity={ds("pageAccueil", "cartes_4")}>{t("pageAccueil", "cartes_4", "Soutenir l’autonomie.")}</p>
-                      <p className="leading-[1.3] text-pretty" data-sanity={ds("pageAccueil", "cartes_5")}>{t("pageAccueil", "cartes_5", "Construire avec les équipes.")}</p>
+                      <p className="leading-[1.3] text-pretty whitespace-pre-line" data-sanity={ds("pageAccueil", "cartes_4")}>{texteCarte("cartes_4", "cartes_5", "Soutenir l’autonomie.\nConstruire avec les équipes.")}</p>
                     </div>
                   </div>
                 </div>
                 <Cta className="content-stretch flex gap-[8px] h-[40px] items-center justify-center overflow-clip relative rounded-[4px] shrink-0" label="En savoir plus" variants="tertiary" />
               </div>
             </a>
-            <a href="/pour-qui#entreprises" className="bg-[var(--white,white)] border border-[#ccc] border-solid content-stretch flex flex-col items-center overflow-clip relative rounded-[8px] shrink-0 size-[348px]" data-node-id="146:4317" data-name="Bouton">
+            <a href="/pour-qui#entreprises" className="bg-[var(--white,white)] border border-[#ccc] border-solid content-stretch flex flex-col items-center overflow-clip relative rounded-[8px] shrink-0 min-h-[348px] w-[348px]" data-node-id="146:4317" data-name="Bouton">
               <div className="content-stretch flex flex-[1_0_0] flex-col items-end justify-between min-h-px p-[16px] relative w-full" data-node-id="146:4318">
                 <div className="content-stretch flex flex-col gap-[16px] items-start relative shrink-0 w-full" data-node-id="146:4319">
                   <div className="bg-[var(--grey,#f2f2f2)] content-stretch flex items-center justify-center overflow-clip p-[18px] relative rounded-[4px] shrink-0 size-[80px]" data-node-id="146:4320">
@@ -190,15 +198,14 @@ function Component4Cards({ className }: { className?: string }) {
                   <div className="[word-break:break-word] content-stretch flex flex-col font-normal gap-[4px] items-start relative shrink-0 w-full" data-node-id="146:4327">
                     <p className="font-['Bricolage_Grotesque:Regular'] leading-[1.2] relative shrink-0 text-[24px] text-[color:var(--black,#090f0c)] text-balance w-[240px]" data-node-id="146:4328" style={{ fontVariationSettings: '"opsz" 14, "wdth" 100' }} data-sanity={ds("pageAccueil", "cartes_6")}>{t("pageAccueil", "cartes_6", "Entreprises et collectivités")}</p>
                     <div className="font-['Lexend:Regular'] leading-[0] min-w-full relative shrink-0 text-[18px] text-[color:var(--black-70\%,rgba(9,15,12,0.7))] w-[min-content]" data-node-id="146:4329">
-                      <p className="leading-[1.3] mb-0 text-pretty" data-sanity={ds("pageAccueil", "cartes_7")}>{t("pageAccueil", "cartes_7", "Adapter les environnements.")}</p>
-                      <p className="leading-[1.3] text-pretty" data-sanity={ds("pageAccueil", "cartes_8")}>{t("pageAccueil", "cartes_8", "Avec les RH, élus et CCAS.")}</p>
+                      <p className="leading-[1.3] text-pretty whitespace-pre-line" data-sanity={ds("pageAccueil", "cartes_7")}>{texteCarte("cartes_7", "cartes_8", "Adapter les environnements.\nAvec les RH, élus et CCAS.")}</p>
                     </div>
                   </div>
                 </div>
                 <Cta className="content-stretch flex gap-[8px] h-[40px] items-center justify-center overflow-clip relative rounded-[4px] shrink-0" label="En savoir plus" variants="tertiary" />
               </div>
             </a>
-            <a href="/pour-qui#ecoles" className="bg-[var(--white,white)] border border-[#ccc] border-solid content-stretch flex flex-col items-center overflow-clip relative rounded-[8px] shrink-0 size-[348px]" data-node-id="146:4333" data-name="Bouton">
+            <a href="/pour-qui#ecoles" className="bg-[var(--white,white)] border border-[#ccc] border-solid content-stretch flex flex-col items-center overflow-clip relative rounded-[8px] shrink-0 min-h-[348px] w-[348px]" data-node-id="146:4333" data-name="Bouton">
               <div className="content-stretch flex flex-[1_0_0] flex-col items-end justify-between min-h-px p-[16px] relative w-full" data-node-id="146:4334">
                 <div className="content-stretch flex flex-col gap-[16px] items-start relative shrink-0 w-full" data-node-id="146:4335">
                   <div className="bg-[var(--grey,#f2f2f2)] content-stretch flex items-center justify-center overflow-clip p-[18px] relative rounded-[4px] shrink-0 size-[80px]" data-node-id="146:4336">
@@ -209,15 +216,14 @@ function Component4Cards({ className }: { className?: string }) {
                   <div className="[word-break:break-word] content-stretch flex flex-col font-normal gap-[4px] items-start relative shrink-0 w-full" data-node-id="146:4345">
                     <p className="font-['Bricolage_Grotesque:Regular'] leading-[1.2] relative shrink-0 text-[24px] text-[color:var(--black,#090f0c)] text-balance w-[240px]" data-node-id="146:4346" style={{ fontVariationSettings: '"opsz" 14, "wdth" 100' }} data-sanity={ds("pageAccueil", "cartes_9")}>{t("pageAccueil", "cartes_9", "Écoles et lieux culturels")}</p>
                     <div className="font-['Lexend:Regular'] leading-[0] min-w-full relative shrink-0 text-[18px] text-[color:var(--black-70\%,rgba(9,15,12,0.7))] w-[min-content]" data-node-id="146:4347">
-                      <p className="leading-[1.3] mb-0 text-pretty" data-sanity={ds("pageAccueil", "cartes_10")}>{t("pageAccueil", "cartes_10", "Faciliter la participation.")}</p>
-                      <p className="leading-[1.3] text-pretty" data-sanity={ds("pageAccueil", "cartes_11")}>{t("pageAccueil", "cartes_11", "Adapter l’accueil et les activités.")}</p>
+                      <p className="leading-[1.3] text-pretty whitespace-pre-line" data-sanity={ds("pageAccueil", "cartes_10")}>{texteCarte("cartes_10", "cartes_11", "Faciliter la participation.\nAdapter l’accueil et les activités.")}</p>
                     </div>
                   </div>
                 </div>
                 <Cta className="content-stretch flex gap-[8px] h-[40px] items-center justify-center overflow-clip relative rounded-[4px] shrink-0" label="En savoir plus" variants="tertiary" />
               </div>
             </a>
-            <a href="/pour-qui#personnes" className="bg-[var(--white,white)] border border-[#ccc] border-solid content-stretch flex flex-col items-center overflow-clip relative rounded-[8px] shrink-0 size-[348px]" data-node-id="146:4351" data-name="Bouton">
+            <a href="/pour-qui#personnes" className="bg-[var(--white,white)] border border-[#ccc] border-solid content-stretch flex flex-col items-center overflow-clip relative rounded-[8px] shrink-0 min-h-[348px] w-[348px]" data-node-id="146:4351" data-name="Bouton">
               <div className="content-stretch flex flex-[1_0_0] flex-col items-end justify-between min-h-px p-[16px] relative w-full" data-node-id="146:4352">
                 <div className="content-stretch flex flex-col gap-[16px] items-start relative shrink-0 w-full" data-node-id="146:4353">
                   <div className="bg-[var(--grey,#f2f2f2)] content-stretch flex items-center justify-center overflow-clip p-[18px] relative rounded-[4px] shrink-0 size-[80px]" data-node-id="146:4354">
@@ -228,8 +234,7 @@ function Component4Cards({ className }: { className?: string }) {
                   <div className="[word-break:break-word] content-stretch flex flex-col font-normal gap-[4px] items-start relative shrink-0 w-full" data-node-id="146:4362">
                     <p className="font-['Bricolage_Grotesque:Regular'] leading-[1.2] relative shrink-0 text-[24px] text-[color:var(--black,#090f0c)] text-balance w-[240px]" data-node-id="146:4363" style={{ fontVariationSettings: '"opsz" 14, "wdth" 100' }} data-sanity={ds("pageAccueil", "cartes_12")}>{t("pageAccueil", "cartes_12", "Personnes et familles")}</p>
                     <div className="font-['Lexend:Regular'] leading-[0] min-w-full relative shrink-0 text-[18px] text-[color:var(--black-70\%,rgba(9,15,12,0.7))] w-[min-content]" data-node-id="146:4364">
-                      <p className="leading-[1.3] mb-0 text-pretty" data-sanity={ds("pageAccueil", "cartes_13")}>{t("pageAccueil", "cartes_13", "Adultes et adolescents.")}</p>
-                      <p className="leading-[1.3] text-pretty" data-sanity={ds("pageAccueil", "cartes_14")}>{t("pageAccueil", "cartes_14", "TSA et handicap psychique.")}</p>
+                      <p className="leading-[1.3] text-pretty whitespace-pre-line" data-sanity={ds("pageAccueil", "cartes_13")}>{texteCarte("cartes_13", "cartes_14", "Adultes et adolescents.\nTSA et handicap psychique.")}</p>
                     </div>
                   </div>
                 </div>
