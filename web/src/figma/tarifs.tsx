@@ -1,10 +1,42 @@
 import { ds } from '../utils/preview';
-import { t, img, srcset } from '../utils/content';
+import { content, t, img, srcset } from '../utils/content';
+import { nbsp } from '../utils/typo';
 import { site } from '../utils/site';
 import Nav from './components/Nav';
 import Footer from './components/Footer';
 import PushContact from './components/PushContact';
 import Faq from './components/Faq';
+
+// Listes de tarifs modifiables dans Sanity (Sara ajoute, retire, réordonne des lignes).
+// Tant que la liste n'existe pas dans Sanity, on lit les anciens champs (image_text_N).
+type Ligne = { titre: string; detail: string; prix: string; key: string; path: (f: string) => string | undefined };
+function lignes(champ: string, anciens: [string, string, string][]): Ligne[] {
+  const list = content.pageTarifs?.[champ];
+  if (Array.isArray(list) && list.length)
+    return list.map((l: any, i: number) => {
+      const base = `${champ}[_key=="${l._key}"]`;
+      const v = (x: unknown) => (typeof x === 'string' ? nbsp(x.trim()) : '');
+      return { titre: v(l.titre), detail: v(l.detail), prix: v(l.prix), key: l._key ?? String(i), path: (f: string) => ds("pageTarifs", `${base}.${f}`) };
+    });
+  return anciens.map(([titre, detail, prix], i) => {
+    const n = (k: string) => k.split('|');
+    const [kt, ft] = n(titre), [kd, fd] = n(detail), [kp, fp] = n(prix);
+    const champs: Record<string, string> = { titre: kt, detail: kd, prix: kp };
+    return { titre: t("pageTarifs", kt, ft), detail: t("pageTarifs", kd, fd), prix: t("pageTarifs", kp, fp), key: String(i), path: (f: string) => ds("pageTarifs", champs[f]) };
+  });
+}
+const tarifsPersonnes = () => lignes('tarifs_personnes', [
+  ["image_text_2|Bilan d'ergothérapie", "image_text_3|Entretien, évaluation, compte rendu écrit", "image_text_4|180 €"],
+  ["image_text_5|Séance d'accompagnement au cabinet", "image_text_6|1 h au cabinet", "image_text_7|50 €"],
+  ["image_text_8|Séance à domicile ou sur le lieu de vie", "image_text_9|1 h dans votre environnement", "image_text_10|60 €"],
+  ["image_text_11|Séance en visio", "image_text_12|1 h à distance", "image_text_13|45 €"],
+  ["image_text_14|Frais de déplacement au-delà de 15 km", "image_text_15|Tarif par kilomètre au-delà de 15 km", "image_text_16|0,60 €/km"],
+]);
+const tarifsOrganisations = () => lignes('tarifs_organisations', [
+  ["image_text_19|Vacations", "image_text_20|Une présence régulière auprès de vos équipes et des personnes accompagnées.", "image_text_21|À partir de 180 € la demi-journée."],
+  ["image_text_22|Projet sur mesure", "image_text_23|Programme, atelier ou création d'outils, de l'analyse des besoins au bilan.", "image_text_24|Sur devis."],
+  ["image_text_25|Sensibilisation des équipes", "image_text_26|Un temps d'échange et de formation sur un thème défini ensemble.", "image_text_27|À partir de 250 € la session."],
+]);
 
 
 type CtaProps = {
@@ -77,51 +109,17 @@ export default function TarifsEtFinancement() {
             <div className="content-stretch flex items-start pl-[120px] relative shrink-0 w-full" data-node-id="414:6362">
               <div className="content-stretch flex flex-[1_0_0] flex-col gap-[24px] items-start justify-center min-w-px relative" data-node-id="414:6363">
                 <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="414:6364">
-                  <div className="border-[#ccc] border-b border-solid content-stretch flex items-baseline justify-between overflow-clip py-[16px] relative shrink-0 w-full" data-node-id="414:6365" data-name="Bouton">
-                    <div className="flex flex-[1_0_0] flex-row items-baseline self-stretch" data-node-id="414:6366">
+                  {tarifsPersonnes().map((r, i, { length: n }) => (
+                  <div key={r.key} className={`${i < n - 1 ? 'border-[#ccc] border-b border-solid ' : ''}content-stretch flex items-baseline justify-between overflow-clip py-[16px] relative shrink-0 w-full`} data-name="Bouton">
+                    <div className="flex flex-[1_0_0] flex-row items-baseline self-stretch">
                       <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col font-normal h-full items-start justify-center min-w-px relative">
-                        <p className="font-['Bricolage_Grotesque:Regular'] leading-[1.2] relative shrink-0 text-[18px] text-[color:var(--black,#090f0c)] text-balance w-full" data-node-id="414:6367" style={{ fontVariationSettings: '"opsz" 14, "wdth" 100' }} data-sanity={ds("pageTarifs", "image_text_2")}>{t("pageTarifs", "image_text_2", "Bilan d'ergothérapie")}</p>
-                        <p className="font-['Lexend:Regular'] leading-[1.1] relative shrink-0 text-[16px] text-[color:var(--black-70\%,rgba(9,15,12,0.7))] text-pretty w-full" data-node-id="414:6368" data-sanity={ds("pageTarifs", "image_text_3")}>{t("pageTarifs", "image_text_3", "Entretien, évaluation, compte rendu écrit")}</p>
+                        <p className="font-['Bricolage_Grotesque:Regular'] leading-[1.2] relative shrink-0 text-[18px] text-[color:var(--black,#090f0c)] text-balance w-full" style={{ fontVariationSettings: '"opsz" 14, "wdth" 100' }} data-sanity={r.path('titre')}>{r.titre}</p>
+                        <p className="font-['Lexend:Regular'] leading-[1.1] relative shrink-0 text-[16px] text-[color:var(--black-70\%,rgba(9,15,12,0.7))] text-pretty w-full" data-sanity={r.path('detail')}>{r.detail}</p>
                       </div>
                     </div>
-                    <p className="[word-break:break-word] font-['Bricolage_Grotesque:Regular'] font-normal leading-[1.2] relative shrink-0 text-[18px] text-[color:var(--black,#090f0c)] text-balance text-right w-[81px]" data-node-id="414:6369" style={{ fontVariationSettings: '"opsz" 14, "wdth" 100' }} data-sanity={ds("pageTarifs", "image_text_4")}>{t("pageTarifs", "image_text_4", "180 €")}</p>
+                    <p className="[word-break:break-word] font-['Bricolage_Grotesque:Regular'] font-normal leading-[1.2] relative shrink-0 text-[18px] text-[color:var(--black,#090f0c)] text-balance text-right w-[81px]" style={{ fontVariationSettings: '"opsz" 14, "wdth" 100' }} data-sanity={r.path('prix')}>{r.prix}</p>
                   </div>
-                  <div className="border-[#ccc] border-b border-solid content-stretch flex items-baseline justify-between overflow-clip py-[16px] relative shrink-0 w-full" data-node-id="414:6370" data-name="Bouton">
-                    <div className="flex flex-[1_0_0] flex-row items-baseline self-stretch" data-node-id="414:6371">
-                      <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col font-normal h-full items-start justify-center min-w-px relative">
-                        <p className="font-['Bricolage_Grotesque:Regular'] leading-[1.2] relative shrink-0 text-[18px] text-[color:var(--black,#090f0c)] text-balance w-full" data-node-id="414:6372" style={{ fontVariationSettings: '"opsz" 14, "wdth" 100' }} data-sanity={ds("pageTarifs", "image_text_5")}>{t("pageTarifs", "image_text_5", "Séance d'accompagnement au cabinet")}</p>
-                        <p className="font-['Lexend:Regular'] leading-[1.1] relative shrink-0 text-[16px] text-[color:var(--black-70\%,rgba(9,15,12,0.7))] text-pretty w-full" data-node-id="414:6373" data-sanity={ds("pageTarifs", "image_text_6")}>{t("pageTarifs", "image_text_6", "1 h au cabinet")}</p>
-                      </div>
-                    </div>
-                    <p className="[word-break:break-word] font-['Bricolage_Grotesque:Regular'] font-normal leading-[1.2] relative shrink-0 text-[18px] text-[color:var(--black,#090f0c)] text-balance text-right w-[81px]" data-node-id="414:6374" style={{ fontVariationSettings: '"opsz" 14, "wdth" 100' }} data-sanity={ds("pageTarifs", "image_text_7")}>{t("pageTarifs", "image_text_7", "50 €")}</p>
-                  </div>
-                  <div className="border-[#ccc] border-b border-solid content-stretch flex items-baseline justify-between overflow-clip py-[16px] relative shrink-0 w-full" data-node-id="414:6375" data-name="Bouton">
-                    <div className="flex flex-[1_0_0] flex-row items-baseline self-stretch" data-node-id="414:6376">
-                      <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col font-normal h-full items-start justify-center min-w-px relative">
-                        <p className="font-['Bricolage_Grotesque:Regular'] leading-[1.2] relative shrink-0 text-[18px] text-[color:var(--black,#090f0c)] text-balance w-full" data-node-id="414:6377" style={{ fontVariationSettings: '"opsz" 14, "wdth" 100' }} data-sanity={ds("pageTarifs", "image_text_8")}>{t("pageTarifs", "image_text_8", "Séance à domicile ou sur le lieu de vie")}</p>
-                        <p className="font-['Lexend:Regular'] leading-[1.1] relative shrink-0 text-[16px] text-[color:var(--black-70\%,rgba(9,15,12,0.7))] text-pretty w-full" data-node-id="414:6378" data-sanity={ds("pageTarifs", "image_text_9")}>{t("pageTarifs", "image_text_9", "1 h dans votre environnement")}</p>
-                      </div>
-                    </div>
-                    <p className="[word-break:break-word] font-['Bricolage_Grotesque:Regular'] font-normal leading-[1.2] relative shrink-0 text-[18px] text-[color:var(--black,#090f0c)] text-balance text-right w-[81px]" data-node-id="414:6379" style={{ fontVariationSettings: '"opsz" 14, "wdth" 100' }} data-sanity={ds("pageTarifs", "image_text_10")}>{t("pageTarifs", "image_text_10", "60 €")}</p>
-                  </div>
-                  <div className="border-[#ccc] border-b border-solid content-stretch flex items-baseline justify-between overflow-clip py-[16px] relative shrink-0 w-full" data-node-id="414:6380" data-name="Bouton">
-                    <div className="flex flex-[1_0_0] flex-row items-baseline self-stretch" data-node-id="414:6381">
-                      <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col font-normal h-full items-start justify-center min-w-px relative">
-                        <p className="font-['Bricolage_Grotesque:Regular'] leading-[1.2] relative shrink-0 text-[18px] text-[color:var(--black,#090f0c)] text-balance w-full" data-node-id="414:6382" style={{ fontVariationSettings: '"opsz" 14, "wdth" 100' }} data-sanity={ds("pageTarifs", "image_text_11")}>{t("pageTarifs", "image_text_11", "Séance en visio")}</p>
-                        <p className="font-['Lexend:Regular'] leading-[1.1] relative shrink-0 text-[16px] text-[color:var(--black-70\%,rgba(9,15,12,0.7))] text-pretty w-full" data-node-id="414:6383" data-sanity={ds("pageTarifs", "image_text_12")}>{t("pageTarifs", "image_text_12", "1 h à distance")}</p>
-                      </div>
-                    </div>
-                    <p className="[word-break:break-word] font-['Bricolage_Grotesque:Regular'] font-normal leading-[1.2] relative shrink-0 text-[18px] text-[color:var(--black,#090f0c)] text-balance text-right w-[81px]" data-node-id="414:6384" style={{ fontVariationSettings: '"opsz" 14, "wdth" 100' }} data-sanity={ds("pageTarifs", "image_text_13")}>{t("pageTarifs", "image_text_13", "45 €")}</p>
-                  </div>
-                  <div className="content-stretch flex items-baseline justify-between overflow-clip py-[16px] relative shrink-0 w-full" data-node-id="414:6385" data-name="Bouton">
-                    <div className="flex flex-[1_0_0] flex-row items-baseline self-stretch" data-node-id="414:6386">
-                      <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col font-normal h-full items-start justify-center min-w-px relative">
-                        <p className="font-['Bricolage_Grotesque:Regular'] leading-[1.2] relative shrink-0 text-[18px] text-[color:var(--black,#090f0c)] text-balance w-full" data-node-id="414:6387" style={{ fontVariationSettings: '"opsz" 14, "wdth" 100' }} data-sanity={ds("pageTarifs", "image_text_14")}>{t("pageTarifs", "image_text_14", "Frais de déplacement au-delà de 15 km")}</p>
-                        <p className="font-['Lexend:Regular'] leading-[1.1] relative shrink-0 text-[16px] text-[color:var(--black-70\%,rgba(9,15,12,0.7))] text-pretty w-full" data-node-id="414:6388" data-sanity={ds("pageTarifs", "image_text_15")}>{t("pageTarifs", "image_text_15", "Tarif par kilomètre au-delà de 15 km")}</p>
-                      </div>
-                    </div>
-                    <p className="[word-break:break-word] font-['Bricolage_Grotesque:Regular'] font-normal leading-[1.2] relative shrink-0 text-[18px] text-[color:var(--black,#090f0c)] text-balance text-right w-[81px]" data-node-id="414:6389" style={{ fontVariationSettings: '"opsz" 14, "wdth" 100' }} data-sanity={ds("pageTarifs", "image_text_16")}>{t("pageTarifs", "image_text_16", "0,60 €/km")}</p>
-                  </div>
+                  ))}
                 </div>
                 <Cta href={site.settings.calendly || "/contact"} className="bg-[var(--black,#090f0c)] border border-[#3a3f3d] border-solid content-stretch flex h-[40px] items-center justify-center overflow-clip px-[24px] relative rounded-[4px] shrink-0" label="Réserver un appel" />
               </div>
@@ -149,33 +147,17 @@ export default function TarifsEtFinancement() {
               <div className="content-stretch flex flex-[1_0_0] flex-col gap-[24px] items-start justify-center min-w-px relative" data-node-id="414:6401">
                 <p className="[word-break:break-word] font-['Lexend:Regular'] font-normal leading-[1.3] relative shrink-0 text-[18px] text-[color:var(--black-70\%,rgba(9,15,12,0.7))] text-pretty w-[461px]" data-node-id="414:6402" data-sanity={ds("pageTarifs", "image_text_18")}>{t("pageTarifs", "image_text_18", "Structures médico-sociales, entreprises, collectivités, écoles et lieux culturels : chaque projet est différent, je vous propose un devis adapté.")}</p>
                 <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="414:6403">
-                  <div className="border-[#ccc] border-b border-solid content-stretch flex gap-[24px] items-baseline overflow-clip py-[16px] relative shrink-0 w-full" data-node-id="414:6404" data-name="Bouton">
-                    <div className="flex flex-[1_0_0] flex-row items-baseline self-stretch" data-node-id="414:6405">
+                  {tarifsOrganisations().map((r, i, { length: n }) => (
+                  <div key={r.key} className={`${i < n - 1 ? 'border-[#ccc] border-b border-solid ' : ''}content-stretch flex gap-[24px] items-baseline overflow-clip py-[16px] relative shrink-0 w-full`} data-name="Bouton">
+                    <div className="flex flex-[1_0_0] flex-row items-baseline self-stretch">
                       <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col font-normal h-full items-start justify-center min-w-px relative">
-                        <p className="font-['Bricolage_Grotesque:Regular'] leading-[1.2] relative shrink-0 text-[18px] text-[color:var(--black,#090f0c)] text-balance w-full" data-node-id="414:6406" style={{ fontVariationSettings: '"opsz" 14, "wdth" 100' }} data-sanity={ds("pageTarifs", "image_text_19")}>{t("pageTarifs", "image_text_19", "Vacations")}</p>
-                        <p className="font-['Lexend:Regular'] leading-[1.1] relative shrink-0 text-[16px] text-[color:var(--black-70\%,rgba(9,15,12,0.7))] text-pretty w-full" data-node-id="414:6407" data-sanity={ds("pageTarifs", "image_text_20")}>{t("pageTarifs", "image_text_20", "Une présence régulière auprès de vos équipes et des personnes accompagnées.")}</p>
+                        <p className="font-['Bricolage_Grotesque:Regular'] leading-[1.2] relative shrink-0 text-[18px] text-[color:var(--black,#090f0c)] text-balance w-full" style={{ fontVariationSettings: '"opsz" 14, "wdth" 100' }} data-sanity={r.path('titre')}>{r.titre}</p>
+                        <p className="font-['Lexend:Regular'] leading-[1.1] relative shrink-0 text-[16px] text-[color:var(--black-70\%,rgba(9,15,12,0.7))] text-pretty w-full" data-sanity={r.path('detail')}>{r.detail}</p>
                       </div>
                     </div>
-                    <p className="[word-break:break-word] font-['Bricolage_Grotesque:Regular'] font-normal leading-[1.2] relative shrink-0 text-[18px] text-[color:var(--black,#090f0c)] text-balance text-right w-[120px]" data-node-id="414:6408" style={{ fontVariationSettings: '"opsz" 14, "wdth" 100' }} data-sanity={ds("pageTarifs", "image_text_21")}>{t("pageTarifs", "image_text_21", "À partir de 180 € la demi-journée.")}</p>
+                    <p className="[word-break:break-word] font-['Bricolage_Grotesque:Regular'] font-normal leading-[1.2] relative shrink-0 text-[18px] text-[color:var(--black,#090f0c)] text-balance text-right w-[120px]" style={{ fontVariationSettings: '"opsz" 14, "wdth" 100' }} data-sanity={r.path('prix')}>{r.prix}</p>
                   </div>
-                  <div className="border-[#ccc] border-b border-solid content-stretch flex gap-[24px] items-baseline overflow-clip py-[16px] relative shrink-0 w-full" data-node-id="414:6409" data-name="Bouton">
-                    <div className="flex flex-[1_0_0] flex-row items-baseline self-stretch" data-node-id="414:6410">
-                      <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col font-normal h-full items-start justify-center min-w-px relative">
-                        <p className="font-['Bricolage_Grotesque:Regular'] leading-[1.2] relative shrink-0 text-[18px] text-[color:var(--black,#090f0c)] text-balance w-full" data-node-id="414:6411" style={{ fontVariationSettings: '"opsz" 14, "wdth" 100' }} data-sanity={ds("pageTarifs", "image_text_22")}>{t("pageTarifs", "image_text_22", "Projet sur mesure")}</p>
-                        <p className="font-['Lexend:Regular'] leading-[1.1] relative shrink-0 text-[16px] text-[color:var(--black-70\%,rgba(9,15,12,0.7))] text-pretty w-full" data-node-id="414:6412" data-sanity={ds("pageTarifs", "image_text_23")}>{t("pageTarifs", "image_text_23", "Programme, atelier ou création d'outils, de l'analyse des besoins au bilan.")}</p>
-                      </div>
-                    </div>
-                    <p className="[word-break:break-word] font-['Bricolage_Grotesque:Regular'] font-normal leading-[1.2] relative shrink-0 text-[18px] text-[color:var(--black,#090f0c)] text-balance text-right w-[120px]" data-node-id="414:6413" style={{ fontVariationSettings: '"opsz" 14, "wdth" 100' }} data-sanity={ds("pageTarifs", "image_text_24")}>{t("pageTarifs", "image_text_24", "Sur devis.")}</p>
-                  </div>
-                  <div className="content-stretch flex gap-[24px] items-baseline overflow-clip py-[16px] relative shrink-0 w-full" data-node-id="414:6414" data-name="Bouton">
-                    <div className="flex flex-[1_0_0] flex-row items-baseline self-stretch" data-node-id="414:6415">
-                      <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col font-normal h-full items-start justify-center min-w-px relative">
-                        <p className="font-['Bricolage_Grotesque:Regular'] leading-[1.2] relative shrink-0 text-[18px] text-[color:var(--black,#090f0c)] text-balance w-full" data-node-id="414:6416" style={{ fontVariationSettings: '"opsz" 14, "wdth" 100' }} data-sanity={ds("pageTarifs", "image_text_25")}>{t("pageTarifs", "image_text_25", "Sensibilisation des équipes")}</p>
-                        <p className="font-['Lexend:Regular'] leading-[1.1] relative shrink-0 text-[16px] text-[color:var(--black-70\%,rgba(9,15,12,0.7))] text-pretty w-full" data-node-id="414:6417" data-sanity={ds("pageTarifs", "image_text_26")}>{t("pageTarifs", "image_text_26", "Un temps d'échange et de formation sur un thème défini ensemble.")}</p>
-                      </div>
-                    </div>
-                    <p className="[word-break:break-word] font-['Bricolage_Grotesque:Regular'] font-normal leading-[1.2] relative shrink-0 text-[18px] text-[color:var(--black,#090f0c)] text-balance text-right w-[120px]" data-node-id="414:6418" style={{ fontVariationSettings: '"opsz" 14, "wdth" 100' }} data-sanity={ds("pageTarifs", "image_text_27")}>{t("pageTarifs", "image_text_27", "À partir de 250 € la session.")}</p>
-                  </div>
+                  ))}
                 </div>
                 <Cta href={site.settings.calendly || "/contact"} className="bg-[var(--black,#090f0c)] border border-[#3a3f3d] border-solid content-stretch flex h-[40px] items-center justify-center overflow-clip px-[24px] relative rounded-[4px] shrink-0" label="Réserver un appel" />
               </div>
