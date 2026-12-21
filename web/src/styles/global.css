@@ -380,3 +380,7 @@ html.anim .mc-in > .mc { opacity: 1; transform: none; filter: none; }
 /* « Modifier le site » (aperçu uniquement : data-sanity n'existe qu'en aperçu) : les photos doivent
    recevoir le survol et le clic pour ouvrir leur champ, même quand la maquette les met en pointer-events: none. */
 img[data-sanity] { pointer-events: auto !important; }
+
+/* Retours à la ligne saisis dans Sanity : affichés tels quels dans tous les textes.
+   :where() garde une spécificité nulle, donc les whitespace-nowrap de la maquette restent prioritaires. */
+:where(#page) :where(p, h1, h2, h3, h4, h5, h6, li, blockquote, figcaption) { white-space: pre-line; }
