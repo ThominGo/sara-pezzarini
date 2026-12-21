@@ -376,3 +376,7 @@ html.anim .mc {
   transition-delay: calc(var(--i, 0) * 220ms + 100ms);
 }
 html.anim .mc-in > .mc { opacity: 1; transform: none; filter: none; }
+
+/* « Modifier le site » (aperçu uniquement : data-sanity n'existe qu'en aperçu) : les photos doivent
+   recevoir le survol et le clic pour ouvrir leur champ, même quand la maquette les met en pointer-events: none. */
+img[data-sanity] { pointer-events: auto !important; }
