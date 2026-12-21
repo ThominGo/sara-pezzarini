@@ -3,6 +3,7 @@ import { structureTool } from 'sanity/structure';
 import { presentationTool } from 'sanity/presentation';
 import { resolve } from './presentation';
 import { schemaTypes } from './schemas';
+import { PublierTout } from './actions/publierTout';
 
 const singletons = ['settings', 'pageAccueil', 'pageApproche', 'pagePourQui', 'pageTarifs', 'pageParcours', 'pageContact', 'pageProjets', 'commun', 'pageMentions', 'pageConfidentialite', 'page404'];
 
@@ -51,7 +52,12 @@ export default defineConfig({
   document: {
     newDocumentOptions: (prev, { creationContext }) =>
       creationContext.type === 'global' ? prev.filter((t) => !singletons.includes(t.templateId)) : prev,
-    actions: (prev, { schemaType }) =>
-      singletons.includes(schemaType) ? prev.filter(({ action }) => action !== 'duplicate' && action !== 'delete') : prev,
+    // « Publier tout le site » juste après « Publier », dans le menu de chaque page et projet
+    actions: (prev, { schemaType }) => {
+      const actions = singletons.includes(schemaType) ? prev.filter(({ action }) => action !== 'duplicate' && action !== 'delete') : [...prev];
+      const i = actions.findIndex(({ action }) => action === 'publish');
+      actions.splice(i + 1, 0, PublierTout);
+      return actions;
+    },
   },
 });
