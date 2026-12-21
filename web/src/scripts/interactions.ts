@@ -220,6 +220,20 @@ function contactForm() {
       else el.value = d[el.name];
     });
   } catch {}
+  // « Votre besoin » : seules les options du profil coché (organisation ou personne) sont proposées
+  const besoin = form.querySelector<HTMLSelectElement>('select[name="besoin"]');
+  const options = besoin ? Array.from(besoin.querySelectorAll<HTMLOptionElement>('option[data-profil]')) : [];
+  const filtrerBesoins = () => {
+    if (!besoin) return;
+    const profil = form.querySelector<HTMLInputElement>('input[name="profil"]:checked')?.value === 'organisation' ? 'organisation' : 'personne';
+    const courant = besoin.value;
+    options.forEach((o) => o.remove());
+    const visibles = options.filter((o) => o.dataset.profil === profil);
+    besoin.append(...visibles);
+    besoin.value = visibles.some((o) => o.value === courant) ? courant : '';
+  };
+  filtrerBesoins();
+  form.querySelectorAll('input[name="profil"]').forEach((r) => r.addEventListener('change', filtrerBesoins, { signal: page.signal }));
   const saveDraft = () => {
     const d: Record<string, string> = {};
     fields().forEach((el) => { if (el.type !== 'radio' || el.checked) d[el.name] = el.value; });
