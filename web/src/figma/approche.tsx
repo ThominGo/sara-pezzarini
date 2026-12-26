@@ -65,7 +65,7 @@ export default function MonApproche() {
           <div className="flex flex-[1_0_0] items-center justify-center min-h-px relative w-full" data-node-id="I414:6686;146:4272">
             <div className="flex-none rotate-180 size-full">
               <div className="relative rounded-[8px] size-full" data-name="image 10">
-                <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[8px]"><img alt="" fetchPriority="high" className="gshape absolute inset-0 max-w-none size-full" src="/gradients/shape-approche.png" /><div className="absolute inset-0 mix-blend-color rounded-[8px]" style={{ backgroundImage: "linear-gradient(129.8873323028124deg, rgb(229, 103, 42) 0%, rgb(235, 162, 58) 83.333%)" }} /><div className="absolute bg-[rgba(255,154,77,0.45)] inset-0 mix-blend-soft-light rounded-[8px]" /></div>
+                <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[8px]"><img alt="" fetchPriority="high" className="gshape absolute inset-0 max-w-none size-full" src="/gradients/shape-approche.webp" /><div className="absolute inset-0 mix-blend-color rounded-[8px]" style={{ backgroundImage: "linear-gradient(129.8873323028124deg, rgb(229, 103, 42) 0%, rgb(235, 162, 58) 83.333%)" }} /><div className="absolute bg-[rgba(255,154,77,0.45)] inset-0 mix-blend-soft-light rounded-[8px]" /></div>
               </div>
             </div>
           </div>
@@ -97,7 +97,7 @@ export default function MonApproche() {
           <div className="absolute bottom-[40px] flex h-[331px] items-center justify-center right-[40px] w-[248px]" data-node-id="I414:6686;146:4288">
             <div className="flex-none">
               <div className="h-[331px] relative rounded-[8px] w-[248px]" data-name="image 13">
-                <img alt="Séance d’ergothérapie" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full" data-sanity={ds("pageApproche", "hero_image_1")} src={img("pageApproche", "hero_image_1", "/images/8076d6f385.webp")} srcSet={srcset(img("pageApproche", "hero_image_1", "/images/8076d6f385.webp"))} sizes="(max-width: 767px) 260px, 330px" />
+                <img alt="Séance d’ergothérapie" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full" data-sanity={ds("pageApproche", "hero_image_1")} src={img("pageApproche", "hero_image_1", "/images/8076d6f385.webp")} srcSet={srcset(img("pageApproche", "hero_image_1", "/images/8076d6f385.webp"))} sizes="(max-width: 767px) 57vw, 22vw" />
               </div>
             </div>
           </div>
@@ -183,7 +183,7 @@ export default function MonApproche() {
       </div>
       <div className="bg-[var(--grey,#f2f2f2)] content-stretch flex flex-col h-[837px] items-start p-[8px] relative shrink-0 w-[1512px]" data-node-id="414:6688" data-name="points">
         <div className="content-stretch flex flex-[1_0_0] items-center justify-between min-h-px px-[32px] py-[40px] relative rounded-[8px] w-full" data-node-id="I414:6688;146:4414">
-          <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[8px]"><img loading="lazy" decoding="async" alt="" className="gshape absolute inset-0 max-w-none size-full" src="/gradients/shape-points.png" /><div className="absolute inset-0 mix-blend-color rounded-[8px]" style={{ backgroundImage: "linear-gradient(132.33615182619312deg, rgb(184, 64, 31) 0%, rgb(232, 145, 58) 83.333%)" }} /><div className="absolute bg-[rgba(255,154,77,0.45)] inset-0 mix-blend-soft-light rounded-[8px]" /></div>
+          <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[8px]"><img loading="lazy" decoding="async" alt="" className="gshape absolute inset-0 max-w-none size-full" src="/gradients/shape-points.webp" /><div className="absolute inset-0 mix-blend-color rounded-[8px]" style={{ backgroundImage: "linear-gradient(132.33615182619312deg, rgb(184, 64, 31) 0%, rgb(232, 145, 58) 83.333%)" }} /><div className="absolute bg-[rgba(255,154,77,0.45)] inset-0 mix-blend-soft-light rounded-[8px]" /></div>
           <div className="content-stretch flex flex-col items-start relative shrink-0 w-[703px]" data-node-id="I414:6688;146:4415">
             <div className="content-stretch flex flex-col gap-[16px] items-start justify-center relative shrink-0 w-full" data-node-id="I414:6688;146:4416">
               <p className="[word-break:break-word] font-['Bricolage_Grotesque:Regular'] font-normal leading-none relative shrink-0 text-[40px] text-[color:var(--white,white)] text-balance w-[465px]" data-node-id="I414:6688;146:4417" style={{ fontVariationSettings: '"opsz" 14, "wdth" 100' }} data-sanity={ds("pageApproche", "points_1")}>{t("pageApproche", "points_1", "Mes outils")}</p>

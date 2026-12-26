@@ -269,7 +269,7 @@ export default function SaraPezzarini({ cards = defaultCards }: { cards?: Projec
           <div className="flex flex-[1_0_0] items-center justify-center min-h-px relative w-full" data-node-id="I414:6637;146:4272">
             <div className="flex-none rotate-180 size-full">
               <div className="relative rounded-[8px] size-full" data-name="image 10">
-                <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[8px]"><img alt="" fetchPriority="high" className="gshape absolute inset-0 max-w-none size-full" src="/gradients/shape-accueil.png" /><div className="absolute inset-0 mix-blend-color rounded-[8px]" style={{ backgroundImage: "linear-gradient(129.8873323028124deg, rgb(232, 96, 60) 0%, rgb(224, 69, 122) 83.333%)" }} /><div className="absolute bg-[rgba(255,154,77,0.45)] inset-0 mix-blend-soft-light rounded-[8px]" /></div>
+                <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[8px]"><img alt="" fetchPriority="high" className="gshape absolute inset-0 max-w-none size-full" src="/gradients/shape-accueil.webp" /><div className="absolute inset-0 mix-blend-color rounded-[8px]" style={{ backgroundImage: "linear-gradient(129.8873323028124deg, rgb(232, 96, 60) 0%, rgb(224, 69, 122) 83.333%)" }} /><div className="absolute bg-[rgba(255,154,77,0.45)] inset-0 mix-blend-soft-light rounded-[8px]" /></div>
               </div>
             </div>
           </div>
@@ -299,7 +299,7 @@ export default function SaraPezzarini({ cards = defaultCards }: { cards?: Projec
           <div className="absolute bottom-[40px] flex h-[331px] items-center justify-center right-[40px] w-[248px]" data-node-id="I414:6637;146:4288">
             <div className="flex-none">
               <div className="h-[331px] relative rounded-[8px] w-[248px]" data-name="image 13">
-                <img alt="Sara Pezzarini à son bureau" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full" data-sanity={ds("pageAccueil", "hero_image_1")} src={img("pageAccueil", "hero_image_1", "/images/22638ffa4c.webp")} srcSet={srcset(img("pageAccueil", "hero_image_1", "/images/22638ffa4c.webp"))} sizes="(max-width: 767px) 260px, 330px" />
+                <img alt="Sara Pezzarini à son bureau" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full" data-sanity={ds("pageAccueil", "hero_image_1")} src={img("pageAccueil", "hero_image_1", "/images/22638ffa4c.webp")} srcSet={srcset(img("pageAccueil", "hero_image_1", "/images/22638ffa4c.webp"))} sizes="(max-width: 767px) 57vw, 22vw" />
               </div>
             </div>
           </div>
@@ -363,7 +363,7 @@ export default function SaraPezzarini({ cards = defaultCards }: { cards?: Projec
       </div>
       <div className="bg-[var(--grey,#f2f2f2)] content-stretch flex flex-col h-[837px] items-start p-[8px] relative shrink-0 w-[1512px]" data-node-id="414:6680" data-name="points">
         <div className="content-stretch flex flex-[1_0_0] items-center justify-between min-h-px p-[40px] relative rounded-[8px] w-full" data-node-id="I414:6680;146:4414">
-          <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[8px]"><img loading="lazy" decoding="async" alt="" className="gshape absolute inset-0 max-w-none size-full" src="/gradients/shape-points.png" /><div className="absolute inset-0 mix-blend-color rounded-[8px]" style={{ backgroundImage: "linear-gradient(132.33615182619312deg, rgb(184, 64, 31) 0%, rgb(232, 145, 58) 83.333%)" }} /><div className="absolute bg-[rgba(255,154,77,0.45)] inset-0 mix-blend-soft-light rounded-[8px]" /></div>
+          <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[8px]"><img loading="lazy" decoding="async" alt="" className="gshape absolute inset-0 max-w-none size-full" src="/gradients/shape-points.webp" /><div className="absolute inset-0 mix-blend-color rounded-[8px]" style={{ backgroundImage: "linear-gradient(132.33615182619312deg, rgb(184, 64, 31) 0%, rgb(232, 145, 58) 83.333%)" }} /><div className="absolute bg-[rgba(255,154,77,0.45)] inset-0 mix-blend-soft-light rounded-[8px]" /></div>
           <div className="content-stretch flex flex-col items-start relative shrink-0 w-[703px]" data-node-id="I414:6680;146:4415">
             <div className="content-stretch flex flex-col gap-[16px] items-start justify-center relative shrink-0 w-full" data-node-id="I414:6680;146:4416">
               <p className="[word-break:break-word] font-['Bricolage_Grotesque:Regular'] font-normal leading-none relative shrink-0 text-[40px] text-[color:var(--white,white)] text-balance w-[465px]" data-node-id="I414:6680;146:4417" style={{ fontVariationSettings: '"opsz" 14, "wdth" 100' }} data-sanity={ds("pageAccueil", "points_1")}>{t("pageAccueil", "points_1", "La personne est au centre")}</p>

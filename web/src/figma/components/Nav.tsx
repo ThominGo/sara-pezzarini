@@ -61,7 +61,7 @@ export default function Nav() {
         </nav>
         <div className="menu-card" style={{ '--i': items.length } as any}>
           <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[4px] overflow-hidden">
-            <img alt="" className="absolute inset-0 max-w-none size-full object-cover" src="/gradients/shape-push.png" />
+            <img loading="lazy" decoding="async" alt="" className="absolute inset-0 max-w-none size-full object-cover" src="/gradients/shape-push.webp" />
             <div className="absolute inset-0 mix-blend-color" style={{ backgroundImage: 'linear-gradient(132deg, rgb(110, 31, 79) 0%, rgb(217, 63, 107) 83.333%)' }} />
             <div className="absolute bg-[rgba(255,92,138,0.45)] inset-0 mix-blend-soft-light" />
           </div>
