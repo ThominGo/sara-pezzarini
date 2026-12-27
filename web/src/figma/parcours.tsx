@@ -111,7 +111,7 @@ export default function Parcours() {
           <div className="absolute bottom-[40px] flex h-[331px] items-center justify-center right-[40px] w-[248px]">
             <div className="flex-none">
               <div className="h-[331px] relative rounded-[8px] w-[248px]" data-name="image 13">
-                <img alt="Sara Pezzarini en séance" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full" data-sanity={ds("pageParcours", "hero_image_1")} src={img("pageParcours", "hero_image_1", "/images/3e60ebbcd7.webp")} srcSet={srcset(img("pageParcours", "hero_image_1", "/images/3e60ebbcd7.webp"))} sizes="(max-width: 767px) 57vw, 22vw" />
+                <img alt="Sara Pezzarini au travail" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full" data-sanity={ds("pageParcours", "hero_image_1")} src={img("pageParcours", "hero_image_1", "/images/3e60ebbcd7.webp")} srcSet={srcset(img("pageParcours", "hero_image_1", "/images/3e60ebbcd7.webp"))} sizes="(max-width: 767px) 57vw, 22vw" />
               </div>
             </div>
           </div>

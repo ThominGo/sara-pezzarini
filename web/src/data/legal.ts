@@ -29,7 +29,7 @@ export const mentions: Legal = {
     },
     {
       "titre": "Crédits",
-      "texte": "Photos : Centre for Ageing Better, Zainul Yasni, CDC, Raj Tuladhar et The Climate Reality Project, via Unsplash. Autres crédits à venir.\nPolice Luciole (réglage d’accessibilité) : © Laurent Bourcellier et Jonathan Perez, licence Creative Commons Attribution 4.0.\nPolice OpenDyslexic (réglage d’accessibilité) : © Abbie Gonzalez, licence SIL Open Font License 1.1."
+      "texte": "Photos : Centre for Ageing Better, Zainul Yasni, CDC, Aleksandra Sapozhnikova, Raj Tuladhar et The Climate Reality Project, via Unsplash. Autres crédits à venir.\nPolice Luciole (réglage d’accessibilité) : © Laurent Bourcellier et Jonathan Perez, licence Creative Commons Attribution 4.0.\nPolice OpenDyslexic (réglage d’accessibilité) : © Abbie Gonzalez, licence SIL Open Font License 1.1."
     }
   ]
 };

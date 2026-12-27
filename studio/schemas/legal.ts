@@ -27,7 +27,7 @@ export const pageMentions = defineType({
         {"titre": "Hébergement", "texte": "Cloudflare, Inc.\n101 Townsend Street, San Francisco, CA 94107, États-Unis\nTéléphone : +1 888 993 5273\nSite : cloudflare.com"},
         {"titre": "Conception et réalisation", "texte": "Thomas Marilleau"},
         {"titre": "Propriété intellectuelle", "texte": "Les textes, outils et visuels de ce site sont protégés par le droit de la propriété intellectuelle. Toute reproduction est interdite sans autorisation préalable."},
-        {"titre": "Crédits", "texte": "Photos : Centre for Ageing Better, Zainul Yasni, CDC, Raj Tuladhar et The Climate Reality Project, via Unsplash. Autres crédits à venir.\nPolice Luciole (réglage d’accessibilité) : © Laurent Bourcellier et Jonathan Perez, licence Creative Commons Attribution 4.0.\nPolice OpenDyslexic (réglage d’accessibilité) : © Abbie Gonzalez, licence SIL Open Font License 1.1."}
+        {"titre": "Crédits", "texte": "Photos : Centre for Ageing Better, Zainul Yasni, CDC, Aleksandra Sapozhnikova, Raj Tuladhar et The Climate Reality Project, via Unsplash. Autres crédits à venir.\nPolice Luciole (réglage d’accessibilité) : © Laurent Bourcellier et Jonathan Perez, licence Creative Commons Attribution 4.0.\nPolice OpenDyslexic (réglage d’accessibilité) : © Abbie Gonzalez, licence SIL Open Font License 1.1."}
       ],
     }),
   ],
