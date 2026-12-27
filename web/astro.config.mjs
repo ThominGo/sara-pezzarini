@@ -13,7 +13,7 @@ const DATASET = env.PUBLIC_SANITY_DATASET || 'production';
 // Le site de production reste 100 % statique.
 const PREVIEW = (process.env.PUBLIC_SANITY_PREVIEW ?? env.PUBLIC_SANITY_PREVIEW) === 'true';
 
-// Adresse du site : PUBLIC_SITE_URL une fois le domaine branché (active aussi l'indexation)
+// Adresse du site (PUBLIC_SITE_URL permet de la remplacer)
 const SITE = process.env.PUBLIC_SITE_URL || env.PUBLIC_SITE_URL || 'https://sarapezzarini.fr';
 
 export default defineConfig({
@@ -32,7 +32,8 @@ export default defineConfig({
       useCdn: false,
     }),
     react(),
-    sitemap({ filter: (page) => !page.includes('/404') && !page.includes('/projets/exemple') }),
+    // pages en noindex : absentes du plan du site
+    sitemap({ filter: (page) => !['/404', '/projets/exemple', '/mentions-legales', '/confidentialite'].some((p) => page.includes(p)) }),
   ],
   env: {
     schema: {
