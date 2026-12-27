@@ -3,6 +3,7 @@ import { t, img } from '../../utils/content';
 import { site } from '../../utils/site';
 
 // Un <p> de la maquette devient un lien quand une adresse existe (mêmes classes)
+// Réseaux et Doctolib : affichés seulement quand leur lien est rempli dans « Réglages du site »
 const social = (name: string) => site.settings.socials?.find((x: any) => x?.label?.toLowerCase().includes(name))?.url;
 function L({ href, className, children, ...rest }: any) {
   if (!href) return <p className={className} {...rest}>{children}</p>;
@@ -31,11 +32,11 @@ export default function Footer({ className }: { className?: string }) {
         </div>
         <div className="content-stretch flex flex-col gap-[8px] items-start justify-self-stretch leading-[1.1] relative self-start shrink-0 whitespace-nowrap" data-node-id="146:4520">
           <p className="relative shrink-0 text-[color:var(--black,#090f0c)]" data-node-id="146:4521" data-sanity={ds("commun", "footer_10")}>{t("commun", "footer_10", "Me retrouver")}</p>
-          <L href={`mailto:${site.settings.email || "sara.pezzarini@gmail.com"}`} className="relative shrink-0 text-[color:var(--black-70\%,rgba(9,15,12,0.7))]" data-node-id="146:4522" data-sanity={ds("commun", "footer_11")}>{t("commun", "footer_11", "E-mail")}</L>
-          <L href={social("instagram")} className="relative shrink-0 text-[color:var(--black-70\%,rgba(9,15,12,0.7))]" data-node-id="146:4523" data-sanity={ds("commun", "footer_12")}>{t("commun", "footer_12", "Instagram")}</L>
-          <L href={social("linkedin")} className="relative shrink-0 text-[color:var(--black-70\%,rgba(9,15,12,0.7))]" data-node-id="146:4524" data-sanity={ds("commun", "footer_13")}>{t("commun", "footer_13", "Linkedin")}</L>
-          <L href={social("facebook")} className="relative shrink-0 text-[color:var(--black-70\%,rgba(9,15,12,0.7))]" data-node-id="146:4525" data-sanity={ds("commun", "footer_14")}>{t("commun", "footer_14", "Facebook")}</L>
-          <L href={site.settings.doctolib} className="relative shrink-0 text-[color:var(--black-70\%,rgba(9,15,12,0.7))]" data-node-id="146:4526" data-sanity={ds("commun", "footer_15")}>{t("commun", "footer_15", "Doctolib")}</L>
+          <L href={`mailto:${site.settings.email || "sarapezzarini.ergo@gmail.com"}`} className="relative shrink-0 text-[color:var(--black-70\%,rgba(9,15,12,0.7))]" data-node-id="146:4522" data-sanity={ds("commun", "footer_11")}>{t("commun", "footer_11", "E-mail")}</L>
+          {social("instagram") && <L href={social("instagram")} className="relative shrink-0 text-[color:var(--black-70\%,rgba(9,15,12,0.7))]" data-node-id="146:4523" data-sanity={ds("commun", "footer_12")}>{t("commun", "footer_12", "Instagram")}</L>}
+          {social("linkedin") && <L href={social("linkedin")} className="relative shrink-0 text-[color:var(--black-70\%,rgba(9,15,12,0.7))]" data-node-id="146:4524" data-sanity={ds("commun", "footer_13")}>{t("commun", "footer_13", "Linkedin")}</L>}
+          {social("facebook") && <L href={social("facebook")} className="relative shrink-0 text-[color:var(--black-70\%,rgba(9,15,12,0.7))]" data-node-id="146:4525" data-sanity={ds("commun", "footer_14")}>{t("commun", "footer_14", "Facebook")}</L>}
+          {site.settings.doctolib && <L href={site.settings.doctolib} className="relative shrink-0 text-[color:var(--black-70\%,rgba(9,15,12,0.7))]" data-node-id="146:4526" data-sanity={ds("commun", "footer_15")}>{t("commun", "footer_15", "Doctolib")}</L>}
         </div>
         <div className="content-stretch flex flex-col gap-[8px] items-start justify-self-stretch leading-[1.1] relative self-start shrink-0" data-node-id="146:4527">
           <p className="relative shrink-0 text-[color:var(--black,#090f0c)] whitespace-nowrap" data-node-id="146:4528" data-sanity={ds("commun", "footer_16")}>{t("commun", "footer_16", "Secteur")}</p>

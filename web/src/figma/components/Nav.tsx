@@ -71,8 +71,8 @@ export default function Nav() {
               <p className="font-['Lexend:Regular'] leading-[1.3] text-[16px] text-[#090f0c] whitespace-nowrap">Me contacter</p>
             </a>
             <div className="menu-card-links">
-              <a href={`mailto:${site.settings.email || "sara.pezzarini@gmail.com"}`}>E-mail</a>
-              <a href={`tel:${(site.settings.phone || '06 10 05 71 09').replace(/\s/g, '')}`}>{site.settings.phone || '06 10 05 71 09'}</a>
+              <a href={`mailto:${site.settings.email || "sarapezzarini.ergo@gmail.com"}`}>E-mail</a>
+              <a href={`tel:${(site.settings.phone || '06 18 30 41 88').replace(/\s/g, '')}`}>{site.settings.phone || '06 18 30 41 88'}</a>
             </div>
           </div>
         </div>
