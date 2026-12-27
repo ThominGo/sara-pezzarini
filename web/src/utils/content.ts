@@ -62,8 +62,23 @@ export function img(page: string, key: string, fallback: string): string {
   return v?.asset ? urlFor(v).width(2000).auto('format').url() : fallback;
 }
 
-// srcset des photos locales : variante 800 px (générée par scripts/images-800.py) + originale
+// srcset des photos, pour ne charger que la taille utile à l'écran.
+// Locales : variante 800 px (générée par scripts/images-800.py) + originale. Sanity : tailles faites par leur CDN.
 export function srcset(src: string): string | undefined {
+  if (src.startsWith('https://cdn.sanity.io/')) return sanitySrcset(src);
   if (!src.startsWith('/images/') || !src.endsWith('.webp')) return undefined;
   return `${src.replace(/\.webp$/, '-800.webp')} 800w, ${src} 1400w`;
+}
+
+function sanitySrcset(src: string): string | undefined {
+  const url = new URL(src);
+  const file = url.pathname.match(/-(\d+)x\d+\.(\w+)$/);
+  const asked = Number(url.searchParams.get('w'));
+  if (!file || file[2] === 'svg' || !asked) return undefined;
+  // largeur réelle : celle du recadrage s'il y en a un (rect=x,y,largeur,hauteur), sinon celle du fichier
+  const real = Number(url.searchParams.get('rect')?.split(',')[2]) || Number(file[1]);
+  const max = Math.min(asked, real);
+  return [...[400, 600, 800, 1200, 1600].filter((w) => w < max), max]
+    .map((w) => { url.searchParams.set('w', String(w)); return `${url.href} ${w}w`; })
+    .join(', ');
 }

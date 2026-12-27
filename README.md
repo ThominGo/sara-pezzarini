@@ -22,7 +22,8 @@ npm run typegen          # après chaque changement de schéma ou de requête
 ## Structure
 - `web/src/figma/` : pages et composants, classes copiées du code généré par Figma (Tailwind). Aucune micro-interaction.
 - `web/src/figma/components/` : Nav, Footer, PushContact partagés.
-- `web/public/gradients/` : formes en niveaux de gris des dégradés (provisoires, à remplacer par l'export 128 px de la page Figma « Export dégradés web », mêmes noms de fichiers).
+- `web/public/gradients/` : formes en niveaux de gris des dégradés (WebP 320 px, générées par `scripts/gradients.py`).
+- `web/public/fonts/` : polices en graisse fixe 400, générées par `scripts/fonts.py` depuis `scripts/fonts-src/`.
 - `web/public/assets/placeholder.svg` : emplacement des photos (à remplacer après le shooting).
 - `web/public/assets/icon-placeholder.svg` : emplacement des icônes (à fournir).
 - `studio/` : Studio Sanity (réglages du site, projets).
