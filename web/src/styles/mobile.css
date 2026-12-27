@@ -110,6 +110,11 @@
   [data-name="slider"] p[class*="text-[24px]"] { font-size: 20px; }
   [data-name="slider"] p[class*="text-[18px]"]:not([data-name="Cta"] p) { font-size: 16px; }
 
+  /* ---------- fiche projet (Public, Avec qui, Durée) : une colonne, dans la largeur de l'écran ---------- */
+  [data-name="fiche"] { padding: 32px 16px; }
+  [data-name="fiche"] > div { width: 100%; flex-direction: column; }
+  [data-name="fiche"] > div > div { width: 100%; flex: none; max-width: none !important; }
+
   /* ---------- footer (sans maquette mobile) ---------- */
   [data-name="footer"] { padding: 40px 16px; gap: 40px; }
   [data-name="footer"] > div:last-child { display: flex; flex-direction: column; gap: 8px; }
