@@ -61,7 +61,7 @@ export default defineMigration({
       if (doc._type === 'pageParcours' && Array.isArray(doc.experiences)) {
         // « En libéral » affichait le même immeuble que le SAMSAH
         const experiences = doc.experiences.map((e: any) =>
-          !e?.photo?.asset && e?.imageParDefaut === '/images/0bed7bf1e7.webp' && /libéral, à partir/i.test(e?.titre ?? '') ? { ...e, imageParDefaut: '/images/entretien.webp' } : e);
+          !e?.photo?.asset && e?.imageParDefaut === '/images/0bed7bf1e7.webp' && /libéral, à partir/i.test(e?.titre ?? '') ? { ...e, imageParDefaut: '/images/echange-cafe.webp' } : e);
         if (JSON.stringify(experiences) !== JSON.stringify(doc.experiences)) ops.push(at('experiences', set(experiences)));
       }
       return ops;

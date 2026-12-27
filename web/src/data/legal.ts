@@ -29,7 +29,7 @@ export const mentions: Legal = {
     },
     {
       "titre": "Crédits",
-      "texte": "Photos : Timur Shakerzianov, Age Cymru, Sable Flow, Ante Hamersmit, Aleksandra Sapozhnikova, Raj Tuladhar, Vitaly Gariev et Christina (wocintechchat.com), via Unsplash. Autres crédits à venir.\nPolice Luciole (réglage d’accessibilité) : © Laurent Bourcellier et Jonathan Perez, licence Creative Commons Attribution 4.0.\nPolice OpenDyslexic (réglage d’accessibilité) : © Abbie Gonzalez, licence SIL Open Font License 1.1."
+      "texte": "Photos : Centre for Ageing Better, Zainul Yasni, CDC, Aleksandra Sapozhnikova, Raj Tuladhar, The Climate Reality Project et Priscilla Du Preez, via Unsplash. Autres crédits à venir.\nPolice Luciole (réglage d’accessibilité) : © Laurent Bourcellier et Jonathan Perez, licence Creative Commons Attribution 4.0.\nPolice OpenDyslexic (réglage d’accessibilité) : © Abbie Gonzalez, licence SIL Open Font License 1.1."
     }
   ]
 };
