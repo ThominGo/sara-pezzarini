@@ -44,4 +44,4 @@ Dans le Studio, l'onglet **Modifier le site** affiche la version « aperçu » d
 - Le site de production reste statique et ne contient aucun outil d'édition.
 
 ## À faire
-- Version mobile (après validation des tests mobile dans Figma).
+- Version mobile et tablette : `web/src/styles/mobile.css` (moins de 700 px) et `tablet.css` (700 à 1099 px), à valider dans Figma.

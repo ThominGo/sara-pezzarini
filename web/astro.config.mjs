@@ -16,6 +16,16 @@ const PREVIEW = (process.env.PUBLIC_SANITY_PREVIEW ?? env.PUBLIC_SANITY_PREVIEW)
 // Adresse du site (PUBLIC_SITE_URL permet de la remplacer)
 const SITE = process.env.PUBLIC_SITE_URL || env.PUBLIC_SITE_URL || 'https://sarapezzarini.fr';
 
+// Safari sur iPad et iPhone n'applique pas `zoom` aux textes : les blocs rétrécissent, pas les lettres.
+// Chaque taille de texte du CSS est multipliée par --fz : 1 partout, l'échelle de la page sur ces navigateurs
+// (détecté dans Layout.astro).
+const tailleTextes = {
+  postcssPlugin: 'taille-textes',
+  Declaration(decl) {
+    if (decl.prop === 'font-size' && /^[\d.]+px$/.test(decl.value) && decl.value !== '0px') decl.value = `calc(${decl.value} * var(--fz, 1))`;
+  },
+};
+
 export default defineConfig({
   site: SITE,
   output: PREVIEW ? 'server' : 'static',
@@ -42,6 +52,7 @@ export default defineConfig({
   },
   vite: {
     plugins: [tailwindcss()],
+    css: { postcss: { plugins: [tailleTextes] } },
     define: { 'import.meta.env.PUBLIC_SANITY_PREVIEW': JSON.stringify(PREVIEW ? 'true' : 'false') },
   },
 });

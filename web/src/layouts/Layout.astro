@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import '../styles/mobile.css';
+import '../styles/tablet.css';
 import '../styles/dark.css';
 import { VisualEditing } from '@sanity/astro/visual-editing';
 import { PREVIEW } from '../utils/preview';
@@ -64,14 +65,29 @@ const ogImage = new URL('/og.jpg', Astro.site ?? 'https://sarapezzarini.fr').hre
       window.__a11y();
       window.__calm = function () { return matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-calm'); };
       if (!window.__calm()) document.documentElement.classList.add('anim');
-      // Mise à l'échelle de la maquette (1512 px ou 390 px) à la largeur de la fenêtre
+      // Mise à l'échelle de la maquette à la largeur de la fenêtre :
+      // 390 px (mobile), 900 px (tablette en portrait, petite fenêtre) ou 1512 px. Mêmes seuils que mobile.css et tablet.css
       (function () {
         var html = document.documentElement;
-        function fit() {
-          // maquette desktop 1512 px, maquette mobile 390 px (sous 768 px)
-          var z = html.clientWidth / (html.clientWidth < 768 ? 390 : 1512);
-          html.style.setProperty('--zoom', String(z));
+        // Safari sur iPad et iPhone n'applique pas zoom aux textes : on compare un texte réduit de moitié à sa taille normale
+        var textesNonReduits = false;
+        function detecter() {
+          var a = document.createElement('div'), b;
+          a.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;white-space:nowrap;font:100px/1 sans-serif';
+          a.innerHTML = '<span style="font-size:100px">MMMM</span>';
+          b = a.cloneNode(true);
+          b.firstChild.style.zoom = '.5';
+          html.appendChild(a); html.appendChild(b);
+          textesNonReduits = b.getBoundingClientRect().width > a.getBoundingClientRect().width * .75;
+          html.removeChild(a); html.removeChild(b);
         }
+        function fit() {
+          var w = matchMedia('(max-width: 699.98px)').matches ? 390 : matchMedia('(max-width: 1099.98px)').matches ? 900 : 1512;
+          var z = html.clientWidth / w;
+          html.style.setProperty('--zoom', String(z));
+          html.style.setProperty('--fz-page', textesNonReduits ? String(z) : '1');
+        }
+        detecter();
         fit();
         addEventListener('resize', fit);
         // Changement de page sans rechargement : Astro remplace les attributs de <html>, on remet l'échelle et les classes.
