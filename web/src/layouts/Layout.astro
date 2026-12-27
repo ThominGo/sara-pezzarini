@@ -9,8 +9,6 @@ import { site as cfg } from '../utils/site';
 import A11yPanel from '../components/A11yPanel.astro';
 interface Props { title: string; description?: string; noindex?: boolean }
 const { title, description = "Sara Pezzarini, ergothérapeute en libéral autour de Mézy-sur-Seine (Yvelines, Val-d'Oise, Eure).", noindex = false } = Astro.props;
-// Tant que le site n'a pas son vrai domaine (PUBLIC_SITE_URL), il n'est pas indexé : textes provisoires
-const LIVE = !!import.meta.env.PUBLIC_SITE_URL;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 const token = cfg.settings.analyticsToken;
 // Image de partage (réseaux, messageries) : adresse complète obligatoire
@@ -25,7 +23,8 @@ const ogImage = new URL('/og.jpg', Astro.site ?? 'https://sarapezzarini.fr').hre
     <meta name="color-scheme" content="only light" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {(noindex || !LIVE) && <meta name="robots" content="noindex, nofollow" />}
+    {/* La version aperçu ne doit jamais être indexée */}
+    {(noindex || PREVIEW) && <meta name="robots" content="noindex, nofollow" />}
     {canonical && <link rel="canonical" href={canonical} />}
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />
