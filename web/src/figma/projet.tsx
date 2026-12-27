@@ -67,6 +67,11 @@ export default function Projets({ p = {} }: { p?: any }) {
               <div className="content-stretch flex items-start pl-[120px] relative shrink-0 w-full" data-node-id="I414:6986;196:5467">
                 <div className="content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start justify-center min-w-px relative" data-node-id="I414:6986;196:5468">
                   <p className="[word-break:break-word] font-['Lexend:Regular'] font-normal leading-[1.3] min-w-full relative shrink-0 text-[18px] text-[color:var(--black-70\%,rgba(9,15,12,0.7))] text-pretty w-[min-content]" data-node-id="I414:6986;196:5469" data-sanity={ds(p._id, "intro", "project")}>{p.intro ?? `Beaucoup d’adultes avec un TSA, diagnostiqués récemment ou de longue date, manquent d’un support clair et accessible pour comprendre leurs difficultés au quotidien (attention, planification, fatigue…) et trouver des stratégies adaptées. `}</p>
+                  {p.lien && (
+                    <a href={p.lien} target="_blank" rel="noopener" data-name="Cta" className="bg-[var(--black,#090f0c)] border border-[#3a3f3d] border-solid content-stretch flex h-[40px] items-center justify-center overflow-clip px-[24px] relative rounded-[4px] shrink-0" data-sanity={ds(p._id, "lien", "project")}>
+                      <p className="[word-break:break-word] font-['Lexend:Regular'] font-normal leading-[1.3] relative shrink-0 text-[18px] text-[color:var(--grey,#f2f2f2)] text-pretty whitespace-nowrap">Voir le site</p>
+                    </a>
+                  )}
                 </div>
               </div>
             </div>

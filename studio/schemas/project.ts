@@ -18,6 +18,7 @@ export default defineType({
     }),
     defineField({ name: 'with', title: 'Avec qui', type: 'string', description: "Affiché dans la fiche sous le haut de page. Ne nommez une personne ou une structure qu'avec son accord." }),
     defineField({ name: 'duration', title: 'Durée', type: 'string', description: 'Ex. « 6 mois de préparation ». Laissez vide si inconnue : la case disparaît.' }),
+    defineField({ name: 'lien', title: 'Lien du projet (facultatif)', type: 'url', description: 'Ex. l’adresse du site créé. Un bouton « Voir le site » apparaît en haut de la page. Sans lien, pas de bouton.' }),
     defineField({
       name: 'theme', title: 'Couleur du projet (quand il n’y a pas d’image de couverture)', type: 'string',
       options: { list: [

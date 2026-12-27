@@ -84,7 +84,7 @@ export default function Contact() {
       <div className="bg-[var(--grey,#f2f2f2)] content-stretch flex flex-col items-center justify-center overflow-clip pb-[120px] pt-[220px] relative shrink-0 w-[1512px]" data-name="vertical-card">
         <div className="content-stretch flex gap-[24px] items-start relative shrink-0 w-[942px]">
           <p className="[word-break:break-word] flex-[1_0_0] font-['Bricolage_Grotesque:Regular'] font-normal leading-none min-w-px relative text-[40px] text-[transparent] text-balance" style={FV}>Trois façons de travailler ensemble</p>
-          <form data-contact-form data-key={site.settings.formKey || ""} data-email={site.settings.email || "sara.pezzarini@gmail.com"} className="content-stretch flex flex-[1_0_0] flex-col gap-[40px] items-start justify-center min-w-px relative">
+          <form data-contact-form data-key={site.settings.formKey || ""} data-email={site.settings.email || "sarapezzarini.ergo@gmail.com"} className="content-stretch flex flex-[1_0_0] flex-col gap-[40px] items-start justify-center min-w-px relative">
             <div className="content-stretch flex flex-col gap-[24px] items-start relative shrink-0 w-full">
               <div className="content-stretch flex flex-col gap-[8px] items-start relative shrink-0 w-full">
                 <Radio value="organisation"><p className="[word-break:break-word] font-['Lexend:Regular'] font-normal leading-[1.3] relative shrink-0 text-[#090f0c] text-[18px] text-pretty whitespace-nowrap" data-sanity={ds("pageContact", "vertical_card_1")}>{t("pageContact", "vertical_card_1", "Je suis une organisation")}</p></Radio>
@@ -156,8 +156,8 @@ export default function Contact() {
           <div className="content-stretch flex items-center justify-end pr-[122px] relative shrink-0 w-full">
             <div className="content-stretch flex flex-col gap-[16px] items-start relative shrink-0 w-[461px]">
               {[
-                [t('pageContact', 'autrement_email', 'E-mail'), site.settings.email || 'sara.pezzarini@gmail.com'],
-                [t('pageContact', 'autrement_telephone', 'Téléphone'), site.settings.phone || '06 10 05 71 09'],
+                [t('pageContact', 'autrement_email', 'E-mail'), site.settings.email || 'sarapezzarini.ergo@gmail.com'],
+                [t('pageContact', 'autrement_telephone', 'Téléphone'), site.settings.phone || '06 18 30 41 88'],
                 [t('pageContact', 'autrement_doctolib', 'Doctolib'), t('pageContact', 'autrement_doctolib_lien', 'Voir sur Doctolib')],
               ].map(([k, v], i) => (
                 <div key={k} className="contents">

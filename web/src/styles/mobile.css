@@ -141,6 +141,12 @@
   [data-name="image-text"] [data-name="Bouton"]:has(> p.text-right) > div { min-width: 0; }
   [data-name="4-cards"] [data-name="Bouton"] > div[class*="h-[348px]"] { height: auto; min-height: 0; }
 
+  /* ---------- fiche projet : une information par ligne (sans maquette mobile) ---------- */
+  [data-name="fiche"] { padding: 24px 16px; }
+  [data-name="fiche"] > div { flex-direction: column; width: 100%; }
+  [data-name="fiche"] > div > div { flex: none; width: 100%; }
+  [data-name="fiche"] p[class*="text-[24px]"] { font-size: 20px; }
+
   /* ---------- FAQ (sans maquette mobile) ---------- */
   [data-name^="FAQ"] { flex-direction: column; padding: 48px 16px; gap: 24px; }
   [data-name^="FAQ"] > div { width: 100%; flex: none; }
