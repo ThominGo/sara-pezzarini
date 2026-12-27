@@ -1,5 +1,5 @@
 // Navigation : classes copiées de Figma (nav, device=desktop / device=mobile). Seuls les liens sont ajoutés.
-// Mobile (< 768 px) : bouton « Menu » de la maquette ; le panneau des liens qu'il ouvre n'a pas de maquette (improvisé) :
+// Mobile et tablette en portrait (< 1100 px) : bouton « Menu » de la maquette ; le panneau des liens qu'il ouvre n'a pas de maquette (improvisé) :
 // liens numérotés, page en cours repérée, carte contact sur un dégradé du site, ouverture en rideau.
 import { site } from '../../utils/site';
 const link =

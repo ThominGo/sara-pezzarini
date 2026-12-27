@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* md: = maquette desktop. En dessous (tablette en portrait, mobile) : menu réduit au bouton « Menu » */
+@theme { --breakpoint-md: 1100px; }
+
 /* Polices : noms identiques à ceux générés depuis Figma */
 @font-face { font-family: "Lexend:Regular"; src: url("/fonts/Lexend-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Bricolage Grotesque:Regular"; src: url("/fonts/BricolageGrotesque-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
@@ -18,7 +21,7 @@ html, body { margin: 0; background: var(--grey); }
 html { overflow-x: clip; }
 /* Le zoom s'applique au contenu seulement (pas à l'outil d'édition visuelle, qui calcule ses cadres à l'échelle 1) */
 html { overflow-y: scroll; }
-#page { width: 1512px; zoom: var(--zoom, 1); }
+#page { width: 1512px; zoom: var(--zoom, 1); --fz: var(--fz-page, 1); }
 @layer base { a { color: inherit; text-decoration: none; } }
 
 /* Dégradés : forme en niveaux de gris, déjà floutée et tramée (scripts/gradients.py) */
@@ -39,6 +42,20 @@ div[aria-hidden]:has(> .mix-blend-soft-light) { overflow: hidden; }
 
 /* Éléments de 911 px dans Figma = hauteur de l'écran (corrigée de la mise à l'échelle) */
 .h-screen-fig { height: calc(100svh / var(--zoom, 1)); }
+
+/* Hero : au moins la hauteur de l'écran, plus haut si le texte ne tient pas (fenêtre basse, texte agrandi) */
+@media (min-width: 700px) {
+  [data-hero]:not(.hero-404) { height: auto; min-height: calc(100svh / var(--zoom, 1)); }
+  [data-hero]:not(.hero-404) > div { flex: 1 0 auto; }
+  [data-hero]:not(.hero-404) > div > div:nth-child(1) { position: absolute; inset: 8px; width: auto; }
+  [data-hero]:not(.hero-404) > div > div:nth-child(2) { position: relative; left: 33px; bottom: auto; margin: auto 0 40px; padding-top: 98px; }
+  /* photo au-dessus du bouton Accessibilité (16 + 44 px du bas de l'écran, hors mise à l'échelle) */
+  [data-hero]:not(.hero-404) > div > div:nth-child(3) { bottom: calc(76px / var(--zoom, 1)); }
+}
+
+/* Cartes : elles s'agrandissent avec leur texte au lieu de le couper */
+[data-name="4-cards"] [data-name="Bouton"] { height: auto; min-height: 348px; }
+[data-name="4-cards"] [data-name="Bouton"] > div { flex: 1 0 auto; }
 
 /* ------------------------------------------------------------------
    Interactions (demandées par Thomas, 9 nov.)
@@ -341,7 +358,7 @@ html.in-studio .a11y { display: none; }
 .a11y-row[aria-checked="true"] .a11y-switch { background: #090f0c; }
 .a11y-row[aria-checked="true"] .a11y-switch span { transform: translateX(16px); }
 .a11y-reset { align-self: flex-start; padding: 0; border: 0; background: none; font: inherit; font-size: 14px; color: #090f0c; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-@media (max-width: 767.98px) {
+@media (max-width: 699.98px) {
   .a11y { right: 16px; bottom: 16px; }
   /* mobile : icône seule (le nom reste lu par les lecteurs d'écran via aria-label) */
   .a11y-btn { width: 44px; padding: 0; justify-content: center; }
@@ -384,3 +401,5 @@ img[data-sanity] { pointer-events: auto !important; }
 /* Retours à la ligne saisis dans Sanity : affichés tels quels dans tous les textes.
    :where() garde une spécificité nulle, donc les whitespace-nowrap de la maquette restent prioritaires. */
 :where(#page) :where(p, h1, h2, h3, h4, h5, h6, li, blockquote, figcaption) { white-space: pre-line; }
+/* noms des villes sur la carte : jamais coupés */
+.map-t { white-space: nowrap; }

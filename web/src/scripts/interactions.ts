@@ -411,15 +411,21 @@ function prefs(): Record<string, any> {
 function textSize() {
   const f = SIZES[prefs().size || 0] ?? 1;
   const els = Array.from(document.querySelectorAll<HTMLElement>('#page :is(p, a, span, label, li, button, input, select, textarea)'));
+  // taille lue pour un texte de 100 px : corrige les navigateurs où les textes suivent --fz (voir Layout.astro)
+  const probe = document.createElement('span');
+  probe.style.cssText = 'position:absolute;visibility:hidden;font-size:calc(100px * var(--fz, 1))';
+  document.getElementById('page')?.appendChild(probe);
+  const k = parseFloat(getComputedStyle(probe).fontSize) / 100 || 1;
+  probe.remove();
   const orig = els.map((el) => {
-    if (!el.dataset.fs) el.dataset.fs = String(parseFloat(getComputedStyle(el).fontSize));
+    if (!el.dataset.fs) el.dataset.fs = String(parseFloat(getComputedStyle(el).fontSize) / k);
     return parseFloat(el.dataset.fs);
   });
   els.forEach((el, i) => {
     if (f === 1) { el.style.removeProperty('font-size'); delete el.dataset.f; return; }
     // les grands titres (déjà lisibles) grossissent moins que le texte courant
     const g = orig[i] >= 32 ? 1 + (f - 1) * 0.35 : f;
-    el.style.fontSize = `${(orig[i] * g).toFixed(2)}px`; el.dataset.f = String(g);
+    el.style.fontSize = `calc(${(orig[i] * g).toFixed(2)}px * var(--fz, 1))`; el.dataset.f = String(g);
   });
   dispatchEvent(new Event('a11y-change'));
 }

@@ -1,0 +1,77 @@
+/* ==================================================================
+   Tablette en portrait et petites fenêtres (700 à 1099 px), sans maquette :
+   la page desktop recomposée sur 900 px de large au lieu de 1512, pour garder des textes lisibles.
+   ================================================================== */
+@media (min-width: 700px) and (max-width: 1099.98px) {
+  #page { width: 900px; }
+  #page .w-\[1512px\] { width: 100%; }
+  #page p:not(.map-t) { max-width: 100%; }
+
+  /* nav : bouton Menu, panneau à droite */
+  #page [data-name="nav"] { width: 900px; padding: 16px 40px; }
+  #page [data-name="nav"] > div:first-child { width: 820px; padding: 8px 8px 8px 16px; }
+  #page .menu-panel { left: auto; right: 40px; top: 82px; }
+
+  /* hero */
+  [data-hero] > div > div:nth-child(2) > div { width: 540px; }
+  [data-hero].hero-404 > div > div:nth-child(2) > div { width: 100%; }
+  [data-hero] p[class*="text-[80px]"] { font-size: 64px; }
+  [data-hero] > div > div:nth-child(2) .pl-\[120px\] { padding-left: 80px; }
+
+  /* text */
+  [data-name="text"] { padding: 100px 40px; }
+  [data-name="text"] > div { width: 100%; }
+  [data-name="text"] > div > div { padding-right: 0; }
+
+  /* cartes : titre au-dessus, grille de 2 sur toute la largeur */
+  [data-name="4-cards"] > div { flex-direction: column; }
+  [data-name="4-cards"] > div > div { width: 100%; flex: none; align-self: auto; align-items: flex-start; }
+  [data-name="4-cards"] > div > div:last-child > div { display: grid; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-name="4-cards"] [data-name="Bouton"] { width: 100%; min-height: 300px; }
+
+  /* titre collant à gauche, contenu à droite */
+  :is([data-name="vertical-card"], [data-name="legal"]) > div { width: 820px; }
+  :is([data-name="vertical-card"], [data-name="legal"]) > div > :first-child { flex: none; width: 316px; }
+  :is([data-name="vertical-card"], [data-name="legal"]) > div > div.absolute { left: 0; height: auto; }
+  :is([data-name="vertical-card"], [data-name="legal"]) > div > div.absolute > div { width: 316px; padding-right: 24px; }
+  :is([data-name="vertical-card"], [data-name="legal"]) > div > div.absolute .pl-\[120px\] { padding-left: 48px; }
+  :is([data-name="vertical-card"], [data-name="legal"]) > div > div.absolute [class*="text-[40px]"] { font-size: 36px; }
+  [data-name="vertical-card"] .size-\[459px\] { width: 100%; height: auto; aspect-ratio: 1; }
+  [data-name="vertical-card"] form .w-\[459px\] { width: 100%; }
+
+  /* projets, slider, fiche */
+  [data-name="push-project"] > div, [data-name="slider"] > div, [data-name="fiche"] > div { width: 820px; }
+  [data-name="text"]:has(> .grid) { padding-top: 160px; }
+  [data-name="text"] > .grid { width: 100%; gap: 16px; }
+  [data-name="text"] > .grid > [data-name="Bouton"] { height: 420px; }
+
+  /* blocs dégradés */
+  :is([data-name="points"], [data-name="push-contact"]) { height: auto; min-height: 640px; }
+  :is([data-name="points"], [data-name="push-contact"]) > div { gap: 32px; }
+  :is([data-name="points"], [data-name="push-contact"]) .w-\[703px\] { width: auto; flex: 1 1 0; min-width: 0; }
+  :is([data-name="points"], [data-name="push-contact"]) .w-\[465px\] { width: 100%; }
+  :is([data-name="points"], [data-name="push-contact"]) .pl-\[120px\] { padding-left: 80px; }
+
+  /* image + texte : l'image au-dessus, le texte dessous */
+  [data-name="image-text"]:has(> .p-\[40px\]) { flex-direction: column; height: auto; min-height: 0; gap: 0; }
+  [data-name="image-text"]:has(> .p-\[40px\]) > div { width: 100%; height: auto; flex: none; margin: 0; }
+  [data-name="image-text"] > .p-\[40px\] { padding: 40px 40px 80px; }
+  [data-name="image-text"]:has(> .p-\[40px\]) > .p-\[8px\] { order: -1; }
+  [data-name="image-text"]:has(> .p-\[40px\]) > .p-\[8px\] > div:not(.map-clip) { flex: none; width: 100%; height: 520px; }
+  /* sans photo : juste la hauteur des mini-cartes */
+  [data-name="image-text"]:has(> .p-\[40px\]) > .p-\[8px\] > [data-name="bg"]:not(:has(> img, > [aria-hidden], > div > img)) { height: auto; padding-bottom: 0; }
+  [data-name="image-text"]:not(:has(> .p-\[40px\])) { height: 560px; }
+  [data-name="image-text"]:not(:has(> .p-\[40px\])) [data-name="bg"] { padding: 40px; }
+
+  /* carte de la zone d'intervention */
+  .map-clip { --ms: .9; position: relative; width: 100%; height: calc(887px * var(--ms)); overflow: hidden; border-radius: 8px; clip-path: inset(0 round 8px); }
+  .map-clip > .h-\[887px\] { position: absolute; left: 50%; top: 50%; width: 979px; transform: translate(-50%, -50%) scale(var(--ms)); }
+
+  /* FAQ, pied de page */
+  [data-name^="FAQ"] { padding: 80px 40px 100px; }
+  [data-name="Titre FAQ"] { width: 276px; }
+  [data-name^="FAQ"] .faq-a .pl-\[120px\] { padding-left: 0; }
+  [data-name="footer"] { padding: 60px 40px; }
+  [data-name="footer"] > div { column-gap: 32px; }
+  [data-name="footer"] > div:last-child .col-4 { width: 100%; }
+}
